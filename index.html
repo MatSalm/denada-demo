@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en" data-text="large">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Denada: a private assistant that lives on your computer</title>
+<meta name="description" content="A short demo of Denada, a friendly AI assistant that runs on your own computer.">
+<meta property="og:title" content="Meet Denada">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matsalm.github.io/denada-demo/">
+<meta property="og:image" content="https://matsalm.github.io/denada-demo/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Denada, a small cartoon assistant, waving hello in her app">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="A friendly AI assistant that runs on your own computer. Try the short demo.">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+.win { --bg: #ffffff; --text: #1d1f23; --muted: #565b62; --soft: #f3f3f1; --soft-hover: #ebebe8; --border: #e4e4e0; --accent: #147a71; --accent-text: #ffffff; --send-off: #d6d6d2; --shadow: 0 2px 10px rgba(0, 0, 0, 0.06); --focus: #e0a526; --side: #f7f7f5; --notice: #fdf3dc; }
+.win[data-theme="dark"] { --bg: #1b1c1f; --text: #ececec; --muted: #b9bdc3; --soft: #2a2b2f; --soft-hover: #33353a; --border: #36383d; --accent: #3fc3b3; --accent-text: #0e1a16; --send-off: #45474d; --shadow: none; --side: #17181a; --notice: #3a3324; }
+@media (prefers-color-scheme: dark) {
+.win[data-theme="auto"] { --bg: #1b1c1f; --text: #ececec; --muted: #b9bdc3; --soft: #2a2b2f; --soft-hover: #33353a; --border: #36383d; --accent: #3fc3b3; --accent-text: #0e1a16; --send-off: #45474d; --shadow: none; --side: #17181a; --notice: #3a3324; }
+}
+.win[data-theme="denada"] { color-scheme: light; --bg: #ffffff; --text: #141414; --muted: #5a544e; --soft: #fff3e8; --soft-hover: #ffe6d1; --border: #f0dccb; --accent: #c2410c; --accent-text: #ffffff; --send-off: #ecdccd; --shadow: 0 2px 10px rgba(194, 65, 12, 0.08); --focus: #f97316; --side: #121212; --notice: #fff1dc; }
+.win[data-theme="denada"] #sidebar { --text: #f4f4f4; --muted: #b8b2ac; --soft: #242424; --soft-hover: #2e2e2e; --border: #2a2a2a; --accent: #f97316; --accent-text: #141414; --bg: #121212; color: var(--text); }
+.win[data-theme="denada"] #sidebar .new-chat { background: var(--accent); color: var(--accent-text); border-color: transparent; }
+.win[data-theme="denada"] #sidebar .new-chat:hover { background: #fb8a3c; }
+.win[data-theme="denada"] .bar { background: #121212; border-bottom: 3px solid #f97316; }
+.win[data-theme="denada"] .bar > * > .ghost, .win[data-theme="denada"] .bar > .ghost, .win[data-theme="denada"] .bar .controls > * > .ghost { color: #f4f4f4; }
+.win[data-theme="denada"] .bar .ghost:hover { background: #2a2a2a; }
+.win[data-theme="denada"] .bar .ghost svg { color: #f97316; }
+.win[data-theme="denada"] .msg.user .text { background: #141414; color: #ffffff; }
+.win[data-theme="denada"] .msg.user .text a { color: #fdba74; }
+.win[data-theme="denada"] .chip { border: 1px solid #e7d3c2; border-left: 4px solid #f97316; background: #ffffff; }
+.win[data-theme="denada"] .chip:hover { background: #fff3e8; border-color: #f97316; }
+.win[data-theme="denada"] #composer { background: #ffffff; border: 2px solid #141414; }
+.win[data-theme="denada"] #composer:focus-within { border-color: #f97316; }
+html { font-size: 17px; }
+html[data-text="large"] { font-size: 20px; }
+html[data-text="larger"] { font-size: 24px; }
+.win[data-theme="light"] { color-scheme: light; --bg: #fff9ef; --side: #f8decb; --text: #202e49; --muted: #55566a; --accent: #283e68; --soft: #fbe9dc; --soft-hover: #f0c8ad; --border: #ddc9bd; --send-off: #a5afc2; --focus: #a64a1a; --shadow: 0 4px 14px #49312112; }
+.win[data-theme="light"] .main-column { background: radial-gradient(ellipse at 98% 0%, #ffdfbf, transparent 48%), linear-gradient(154deg, #ffefd8, #fff9ef 51%, #f9e4de); }
+.win[data-theme="light"] .bar { background: #fff9efba; border-bottom: 1px solid #decfb9; }
+.win[data-theme="light"] .bar svg, .win[data-theme="light"] .group-label { color: var(--accent); }
+.win[data-theme="light"] .new-chat { background: var(--accent); color: white; border-color: transparent; }
+.win[data-theme="light"] .new-chat:hover { background: #162b52; }
+.win[data-theme="light"] .chat-item.active { background: #fffaf4; box-shadow: var(--shadow); }
+.win[data-theme="light"] .welcome h1 { color: #203559; letter-spacing: -0.025em; }
+.win[data-theme="light"] .chip { position: relative; padding: .75rem .65rem .75rem 2.7rem; background: #fffdf7; box-shadow: 0 3px 0 #4931210d; }
+.win[data-theme="light"] .chip::before { content: ""; position: absolute; left: .8rem; top: .93rem; width: 1.3rem; height: 1.3rem; background: var(--accent); mask: var(--symbol) center / contain no-repeat; -webkit-mask: var(--symbol) center / contain no-repeat; }
+.win[data-theme="light"] .chip:nth-child(even)::before { background: #a54a1d; }
+.win[data-theme="light"] .chip:nth-child(1) { --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 5h18v14H3z M3 6l9 7 9-7'/%3E%3C/svg%3E"); }
+.win[data-theme="light"] .chip:nth-child(2) { --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M5 13a4 4 0 0 1 2-8 6 6 0 0 1 10 0 4 4 0 0 1 2 8v7H5z M5 16h14'/%3E%3C/svg%3E"); }
+.win[data-theme="light"] .chip:nth-child(3) { --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9z M10 21h4'/%3E%3C/svg%3E"); }
+.win[data-theme="light"] .chip:nth-child(4) { --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1 M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0'/%3E%3C/svg%3E"); }
+.win[data-theme="light"] .chip:nth-child(5) { --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M4 4h15v14a2 2 0 0 0 4 0V8h-4 M4 4v14a2 2 0 0 0 2 2h15 M8 8h7M8 12h7M8 16h3'/%3E%3C/svg%3E"); }
+.win[data-theme="light"] .chip:nth-child(6) { --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 2l9 4v5q0 7-9 11-9-4-9-11V6z M8 12l3 3 5-6'/%3E%3C/svg%3E"); }
+.win[data-theme="light"] .chip:hover { border-color: var(--accent); background: var(--soft); }
+.win[data-theme="light"] .msg.user .text { background: #ffdfc7; }
+.win[data-theme="light"] #composer { background: #fffefa; border-color: #a49b9c; }
+.win[data-theme="light"] #composer:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px #283e6835; }
+@media (max-height: 900px) {
+.win[data-theme="light"] .welcome { gap: .55rem; padding-block: .6rem; }
+.win[data-theme="light"] .mascot-hero { width: clamp(88px, 14vh, 126px); }
+.win[data-theme="light"] .welcome h1 { margin: 0 0 .35rem; }
+.win[data-theme="light"] .chip { padding-block: .55rem; }
+}
+.win[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.win { margin: 0;  display: flex; background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; }
+:where(.win) button, :where(.win) textarea { font: inherit; color: inherit; }
+:where(.win) :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+:where(.win) svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+:where(.win) .bar { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.9rem; }
+:where(.win) .controls { display: flex; gap: 0.3rem; }
+:where(.win) .ghost { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.8rem; border: 0; border-radius: 0.7rem; background: transparent; color: var(--muted); cursor: pointer; font-size: 0.85rem; }
+:where(.win) .ghost:hover { background: var(--soft); color: var(--text); }
+:where(.win) .a-small { font-size: 0.7rem; font-weight: 700; }
+:where(.win) .a-big { font-size: 1rem; font-weight: 700; margin-left: -0.25rem; }
+:where(.win) .main-column { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-x: clip; }
+:where(.win) #sidebar { width: var(--side-width, 16.5rem); flex: none; position: relative; z-index: 4; display: flex; flex-direction: column; gap: 0.6rem; padding: 0.7rem 0.6rem; background: var(--side); border-right: 1px solid var(--border); overflow-y: auto; }
+:where(.win) .new-chat { display: flex; align-items: center; gap: 0.55rem; padding: 0.6rem 0.8rem; border: 1px solid var(--border); border-radius: 0.8rem; background: var(--bg); cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+:where(.win) .new-chat:hover { background: var(--soft); }
+:where(.win) .chat-list { display: flex; flex-direction: column; gap: 0.1rem; }
+:where(.win) #sidebar .chat-list { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+:where(.win) #sidebar .side-link, :where(.win) #sidebar .new-chat, :where(.win) #sidebar .tidy, :where(.win) #sidebar .no-chats { flex: none; }
+:where(.win) .group-label { font-size: 0.75rem; font-weight: 600; color: var(--muted); margin: 0.9rem 0.6rem 0.25rem; }
+:where(.win) .chat-item { display: flex; align-items: center; border-radius: 0.6rem; }
+:where(.win) .chat-item:hover, :where(.win) .chat-item.active { background: var(--soft-hover); }
+:where(.win) .chat-item .open { flex: 1; min-width: 0; padding: 0.45rem 0.6rem; border: 0; background: transparent; text-align: left; cursor: pointer; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:where(.win) .chat-item .remove { flex: none; visibility: hidden; border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 0.35rem 0.5rem; border-radius: 0.5rem; }
+:where(.win) .chat-item:hover .remove, :where(.win) .chat-item.active .remove, :where(.win) .chat-item .remove:focus-visible { visibility: visible; }
+:where(.win) .chat-item .remove:hover { color: var(--text); }
+:where(.win) .chat-item .remove svg { width: 1rem; height: 1rem; }
+:where(.win) .no-chats { color: var(--muted); font-size: 0.85rem; margin: 0.8rem 0.6rem; }
+:where(.win) .tidy { padding: 0.8rem; border-radius: 0.8rem; background: var(--notice); font-size: 0.85rem; }
+:where(.win) .tidy p { margin: 0 0 0.6rem; }
+:where(.win) .tidy-actions { display: flex; flex-direction: column; gap: 0.35rem; }
+:where(.win) .tidy-button { padding: 0.45rem 0.7rem; border: 1px solid var(--border); border-radius: 0.6rem; background: var(--bg); cursor: pointer; font-size: 0.85rem; text-align: left; }
+:where(.win) .tidy-button:hover { background: var(--soft); }
+:where(.win) .tidy-button:disabled { opacity: 0.6; cursor: default; }
+:where(.win) .tidy-link { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 0.82rem; padding: 0.2rem; }
+:where(.win) .toast { position: fixed; z-index: 9; left: 50%; bottom: 6.5rem; transform: translateX(-50%); display: flex; align-items: center; gap: 1rem; padding: 0.6rem 0.7rem 0.6rem 1.1rem; border-radius: 0.9rem; background: var(--text); color: var(--bg); font-size: 0.9rem; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); }
+:where(.win) .toast button { border: 0; border-radius: 0.6rem; padding: 0.35rem 0.8rem; background: transparent; color: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+:where(.win) .logo { width: 2.8rem; height: 2.8rem; background: url("data:image/png;base64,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") center / contain no-repeat; }
+@keyframes breathe {50% { transform: scale(1.08); opacity: 0.8; }}
+:where(.win) main { flex: 1; overflow-y: auto; }
+:where(.win) .welcome { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1rem; text-align: center; }
+:where(.win) .welcome h1 { font-size: 1.75rem; font-weight: 600; margin: 0.2rem 0 0.8rem; letter-spacing: -0.01em; }
+.win:not(.empty) .welcome { display: none; }
+:where(.win) .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 15rem)); gap: 0.6rem; }
+:where(.win) .chip { display: flex; flex-direction: column; align-items: flex-start; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 1rem; background: transparent; text-align: left; cursor: pointer; transition: background 0.15s; }
+:where(.win) .chip:hover { background: var(--soft); }
+:where(.win) .chip strong { font-weight: 600; font-size: 0.95rem; }
+:where(.win) .chip span { color: var(--muted); font-size: 0.85rem; }
+:where(.win) .chat { max-width: 46rem; margin: 0 auto; padding: 1rem 1.2rem 2rem; display: flex; flex-direction: column; gap: 1.6rem; }
+:where(.win) .msg.user { display: flex; justify-content: flex-end; }
+:where(.win) .msg.user .text { background: var(--soft); padding: 0.65rem 1.1rem; border-radius: 1.4rem; max-width: 80%; overflow-wrap: anywhere; }
+:where(.win) .msg.assistant { display: flex; gap: 0.9rem; align-items: flex-start; }
+:where(.win) .msg.assistant .logo { width: 1.9rem; height: 1.9rem; flex: none; margin-top: 0.15rem; box-shadow: none; }
+:where(.win) .msg.assistant .text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+:where(.win) .text p { margin: 0 0 0.8rem; }
+:where(.win) .text p:last-child { margin-bottom: 0; }
+:where(.win) .text ul { margin: 0.2rem 0 0.8rem; padding-left: 1.4rem; }
+:where(.win) .text li { margin: 0.2rem 0; }
+:where(.win) .text a { color: var(--accent); }
+:where(.win) .text.thinking::before { content: ""; display: inline-block; width: 0.7rem; height: 0.7rem; margin-top: 0.55rem; border-radius: 50%; background: var(--text); animation: breathe 1.2s ease-in-out infinite; }
+:where(.win) .dock { padding: 0 1rem 0.6rem; }
+:where(.win) #composer { display: flex; align-items: flex-end; gap: 0.5rem; max-width: 46rem; margin: 0 auto; padding: 0.55rem 0.55rem 0.55rem 1.2rem; background: var(--soft); border: 1px solid var(--border); border-radius: 1.7rem; box-shadow: var(--shadow); }
+:where(.win) #composer:focus-within { border-color: var(--muted); }
+:where(.win) textarea { flex: 1; resize: none; border: 0; background: transparent; padding: 0.45rem 0; max-height: 40vh; outline: none; }
+:where(.win) textarea::placeholder { color: var(--muted); }
+:where(.win) textarea:focus-visible { outline: none; }
+:where(.win) #composer:focus-within { border-color: var(--accent); }
+:where(.win) .round { flex: none; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--accent); color: var(--accent-text); cursor: pointer; }
+:where(.win) .round:disabled { background: var(--send-off); cursor: default; }
+:where(.win) #stop svg { fill: currentColor; stroke: none; }
+:where(.win) .note { text-align: center; color: var(--muted); font-size: 0.85rem; margin: 0.5rem 0 0; }
+:where(.win) .battery-note { display: flex; align-items: center; justify-content: center; gap: 0.8rem; margin: 0 1rem; padding: 0.5rem 0.9rem; border-radius: 0.8rem; background: var(--notice); font-size: 0.88rem; }
+:where(.win) .battery-note button { border: 0; background: transparent; cursor: pointer; color: var(--muted); }
+:where(.win) .dialog-backdrop { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.35); }
+:where(.win) .dialog { max-width: 26rem; margin: 1rem; padding: 1.4rem 1.5rem 1.2rem; border-radius: 1.2rem; background: var(--bg); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25); }
+:where(.win) .dialog h2 { margin: 0 0 0.4rem; font-size: 1.15rem; font-weight: 600; }
+:where(.win) .dialog p { margin: 0 0 1.1rem; color: var(--muted); }
+:where(.win) .dialog-actions { display: flex; justify-content: flex-end; gap: 0.5rem; flex-wrap: wrap; }
+:where(.win) .primary-button, :where(.win) .secondary-button { padding: 0.55rem 1rem; border-radius: 0.8rem; cursor: pointer; font-weight: 600; font-size: 0.92rem; }
+:where(.win) .primary-button { border: 0; background: var(--accent); color: var(--accent-text); }
+:where(.win) .secondary-button { border: 1px solid var(--border); background: transparent; }
+:where(.win) .status-line { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); font-size: 0.9rem; margin-bottom: 0.4rem; }
+:where(.win) .status-line::before { content: ""; width: 0.55rem; height: 0.55rem; flex-shrink: 0; border-radius: 50%; background: var(--accent); animation: breathe 1.2s ease-in-out infinite; }
+:where(.win) .status-elapsed { font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(.win) .sources { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.7rem; }
+:where(.win) .sources a { max-width: 16rem; padding: 0.2rem 0.65rem; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); font-size: 0.88rem; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:where(.win) .sources a:hover { color: var(--text); background: var(--soft); }
+:where(.win) .memory-chip { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.6rem; padding: 0.3rem 0.4rem 0.3rem 0.75rem; border-radius: 0.7rem; background: var(--notice); font-size: 0.82rem; }
+:where(.win) .memory-chip button { border: 0; background: transparent; cursor: pointer; text-decoration: underline; font-size: 0.82rem; }
+:where(.win) .side-link { display: flex; align-items: center; gap: 0.55rem; padding: 0.6rem 0.7rem; border: 0; border-radius: 0.7rem; background: transparent; cursor: pointer; font-size: 0.88rem; text-align: left; }
+:where(.win) .side-link:hover { background: var(--soft-hover); }
+:where(.win) .dialog.wide { max-width: 34rem; width: 100%; max-height: 90vh; overflow-y: auto; }
+:where(.win) .dialog.wide .dialog-actions { position: sticky; bottom: -1.2rem; background: var(--bg); padding: 0.7rem 0 1.2rem; margin-bottom: -1.2rem; }
+:where(.win) .field-row { display: flex; gap: 0.8rem; margin-bottom: 1rem; flex-wrap: wrap; }
+:where(.win) .field-row label { flex: 1; min-width: 10rem; display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; color: var(--muted); }
+:where(.win) input[type="text"] { font: inherit; color: var(--text); padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 0.7rem; background: var(--soft); }
+:where(.win) input[type="text"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+:where(.win) .fact-list { list-style: none; padding: 0; margin: 0 0 0.8rem; display: flex; flex-direction: column; gap: 0.3rem; }
+:where(.win) .fact-list li { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.4rem 0.45rem 0.8rem; border-radius: 0.7rem; background: var(--soft); }
+:where(.win) .fact-list li span { flex: 1; }
+:where(.win) .fact-list button { border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 0.2rem 0.5rem; border-radius: 0.5rem; }
+:where(.win) .fact-list button:hover { color: var(--text); background: var(--soft-hover); }
+:where(.win) .muted-line { color: var(--muted); font-size: 0.9rem; }
+:where(.win) .add-fact { display: flex; gap: 0.5rem; margin: 0 0 1rem; padding: 0; border: 0; background: none; box-shadow: none; }
+:where(.win) .add-fact input { flex: 1; }
+:where(.win) .logo.big { width: 3.6rem; height: 3.6rem; margin: 0 auto; }
+:where(.win) .primary-button.large { padding: 0.8rem; font-size: 1rem; margin-top: 0.4rem; }
+:where(.win) .card { text-align: center; max-width: 28rem; padding: 2rem; }
+:where(.win) .card h2 { font-size: 1.4rem; margin: 1.2rem 0 0.4rem; font-weight: 600; }
+:where(.win) .card p { color: var(--muted); margin: 0; }
+@media (max-width: 560px) {
+:where(.win) .chips { grid-template-columns: 1fr; }
+:where(.win) .ghost span:not([aria-hidden]) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+:where(.win) .text.thinking::before, :where(.win) .status-line::before { animation: none; }
+}
+:where(.win) .assistant-.win { flex: 1; min-width: 0; }
+:where(.win) .verdict { display: inline-block; margin-bottom: 0.6rem; padding: 0.35rem 0.8rem; border-radius: 0.7rem; font-weight: 700; font-size: 0.95rem; }
+:where(.win) .verdict.warn { background: #fdf0d2; color: #7a4d00; }
+:where(.win) .verdict.calm { background: var(--soft); color: var(--muted); font-weight: 600; }
+.win[data-theme="dark"] .verdict.warn { background: #45361a; color: #ffd98a; }
+@media (prefers-color-scheme: dark) {
+.win[data-theme="auto"] .verdict.warn { background: #45361a; color: #ffd98a; }
+}
+:where(.win) .round.plain { background: transparent; color: var(--muted); }
+:where(.win) .round.plain:hover { background: var(--soft-hover); color: var(--text); }
+:where(.win) #composer { padding-left: 0.55rem; }
+:where(.win) .attachment { display: flex; align-items: center; gap: 0.5rem; width: fit-content; max-width: 46rem; margin: 0 auto 0.4rem; padding: 0.35rem 0.4rem 0.35rem 0.8rem; border: 1px solid var(--border); border-radius: 0.8rem; background: var(--soft); font-size: 0.9rem; }
+:where(.win) .attachment button { border: 0; background: transparent; cursor: pointer; color: var(--muted); padding: 0.1rem 0.4rem; }
+:where(.win) .attachment-note { max-width: 46rem; margin: 0 auto 0.4rem; text-align: center; color: var(--muted); font-size: 0.82rem; }
+:where(.win) .doc-chip { display: inline-block; margin-bottom: 0.35rem; padding: 0.25rem 0.7rem; border-radius: 0.7rem; background: rgba(255, 255, 255, 0.18); font-size: 0.88rem; }
+:where(.win) #open-settings { margin-top: auto; }
+:where(.win) .bar { gap: 0.5rem; }
+:where(.win) .style-picker { position: relative; margin-right: auto; }
+:where(.win) .style-picker[hidden] { display: none; }
+:where(.win) .controls { margin-left: auto; }
+:where(.win) .picker { font-weight: 600; color: var(--text); font-size: 0.95rem; }
+:where(.win) .menu { position: absolute; top: calc(100% + 0.3rem); left: 0; z-index: 15; width: 19rem; padding: 0.35rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--bg); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); }
+:where(.win) .menu-item { display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding: 0.6rem 0.8rem; border: 0; border-radius: 0.7rem; background: transparent; text-align: left; cursor: pointer; }
+:where(.win) .menu-item:hover, :where(.win) .menu-item.chosen { background: var(--soft); }
+:where(.win) .menu-item span { color: var(--muted); font-size: 0.85rem; }
+:where(.win) .menu-item.chosen strong::after { content: " ✓"; color: var(--accent); }
+:where(.win) .choice-group { border: 0; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+:where(.win) .choice-group legend { font-weight: 600; margin-bottom: 0.4rem; padding: 0; }
+:where(.win) .choice-group label { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+:where(.win) .choice-group input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+:where(.win) .wide-button { width: 100%; margin-bottom: 0.6rem; }
+:where(.win) .muted-line.small { font-size: 0.8rem; }
+:where(.win) .picker { white-space: nowrap; }
+:where(.win) .seen { margin: 0 0 0.6rem; }
+:where(.win) .seen img { display: block; max-width: 14rem; border-radius: 0.6rem; border: 1px solid var(--border); cursor: zoom-in; }
+:where(.win) .seen.big img { max-width: 100%; cursor: zoom-out; }
+:where(.win) .seen figcaption { color: var(--muted); font-size: 0.8rem; margin-top: 0.25rem; }
+:where(.win) .answer-actions { display: flex; flex-wrap: wrap; gap: 0.15rem; margin-top: 0.45rem; }
+:where(.win) .answer-action { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.55rem; border: 0; border-radius: 0.6rem; background: transparent; color: var(--muted); font-size: 0.8rem; cursor: pointer; }
+:where(.win) .answer-action:hover { background: var(--soft); color: var(--text); }
+:where(.win) .answer-action svg { width: 1rem; height: 1rem; }
+:where(.win) .answer-action.text-only { border: 1px solid var(--border); margin-left: 0.3rem; }
+:where(.win) .help-box { margin: 0.4rem 0 1rem; padding: 0.8rem; border-radius: 0.8rem; background: var(--soft); }
+:where(.win) .help-box p { margin: 0.3rem 0 0.6rem; color: var(--muted); font-size: 0.9rem; }
+:where(.win) .help-box .wide-button { margin-bottom: 0.2rem; }
+:where(.win) .tour { position: fixed; inset: 0; z-index: 12; pointer-events: none; }
+:where(.win) .link-button { border: 0; background: none; padding: 0; color: var(--accent); cursor: pointer; font: inherit; text-decoration: underline; }
+:where(.win) .note .link-button { margin-left: 0.3rem; }
+:where(.win) .about-text { color: var(--text) !important; line-height: 1.6; }
+:where(.win) .offer-card { margin-top: 0.7rem; padding: 0.8rem 0.9rem; border: 2px solid var(--accent); border-radius: 0.9rem; }
+:where(.win) .offer-card p { margin: 0.3rem 0 0.7rem; color: var(--muted); }
+:where(.win) .extras-group { display: block; }
+:where(.win) .extras-list { display: flex; flex-direction: column; gap: 0.5rem; }
+:where(.win) .extra-row { display: flex; align-items: flex-start; gap: 0.6rem; cursor: pointer; }
+:where(.win) .extra-row input { margin-top: 0.25rem; width: 1.2rem; height: 1.2rem; accent-color: var(--accent); flex: none; }
+:where(.win) .extra-row small { color: var(--muted); }
+:where(.win) .model-choice { font: inherit; font-size: 0.85rem; padding: 0.35rem 0.6rem; border: 1px solid var(--border); border-radius: 0.6rem; background: var(--bg); color: var(--text); }
+:where(.win) .email-box { margin: 0 0 1rem; padding: 0.8rem; border-radius: 0.8rem; background: var(--soft); }
+:where(.win) .email-box p { margin: 0.2rem 0 0.6rem; }
+.win { --dn-acc: var(--accent); --dn-acc-2: #2fb3a3; --dn-top: #3b4048; --dn-hair-edge: transparent; }
+.win[data-theme="denada"] { --dn-acc-2: #f97316; --dn-top: #1d1b1f; }
+.win[data-theme="dark"] { --dn-acc-2: #7fe0d3; --dn-top: #4a4e56; --dn-hair-edge: #6b6f78; }
+@media (prefers-color-scheme: dark) {
+.win[data-theme="auto"] { --dn-acc-2: #7fe0d3; --dn-top: #4a4e56; --dn-hair-edge: #6b6f78; }
+}
+.denada-figure { display: block; width: 100%; height: auto; overflow: visible; }
+.denada-figure .dn-a { fill: var(--dn-acc); }
+.denada-figure .dn-a2 { fill: var(--dn-acc-2); }
+.denada-figure .dn-as { stroke: var(--dn-acc); }
+.denada-figure .dn-top { fill: var(--dn-top); }
+.denada-figure .dn-sleeve { stroke: var(--dn-top); }
+.denada-figure .dn-hair { fill: #1d1b1f; stroke: var(--dn-hair-edge); stroke-width: 1.5; }
+:where(.win) .dock { position: relative; }
+:where(.win) .mascot-small { position: absolute; right: 0.8rem; bottom: calc(100% - 0.4rem); width: 110px; pointer-events: none; }
+:where(.win) .mascot-hero { width: 170px; margin: 0 auto; }
+.win.mascot-on .welcome .logo { display: none; }
+.win.empty .mascot-small { display: none; }
+:where(.win) .mascot-dialog { float: right; width: 78px; margin: -0.6rem -0.5rem 0 0.6rem; pointer-events: none; }
+@media (max-width: 700px) {
+:where(.win) .mascot-small { width: 64px; }
+}
+.denada-figure [data-p="whole"] { pointer-events: visiblePainted; cursor: pointer; }
+:where(.win) .mascot-hero, .denada-figure, .denada-figure * { -webkit-user-select: none; user-select: none; }
+:where(.win) .dock .denada-figure [data-touch], :where(.win) .mascot-hero .denada-figure [data-touch] { touch-action: none; }
+:where(.win) .mascot-small[data-shield], :where(.win) .mascot-hero[data-shield] { pointer-events: auto; cursor: pointer; touch-action: none; }
+:where(.win) .answer-action[hidden], :where(.win) .msg[hidden] { display: none !important; }
+:where(.win) .email-draft .draft-row { display: grid; grid-template-columns: 6em 1fr; gap: .5em; align-items: start; margin: .5em 0; }
+:where(.win) .email-draft .draft-row span { font-weight: 600; padding-top: .35em; }
+:where(.win) .email-draft input, :where(.win) .email-draft textarea { font: inherit; width: 100%; box-sizing: border-box; padding: .35em .5em; border: 1px solid var(--border, #bbb); border-radius: 8px; background: var(--input-bg, #fff); color: inherit; }
+:where(.win) .email-draft textarea { resize: vertical; }
+:where(.win) .email-draft .draft-note { margin: .6em 0; opacity: .85; }
+:where(.win) .email-draft .draft-buttons { display: flex; gap: .6em; flex-wrap: wrap; }
+:where(.win) .email-draft.sent { border-color: #3a8a4f; }
+:where(.win) .followups { max-width: 30.6rem; width: 100%; margin: 0 auto 1rem; padding: 0.7rem 1rem; border: 2px solid var(--accent); border-radius: 1rem; text-align: left; }
+:where(.win) .followups ul { margin: 0.4rem 0 0.3rem; padding-left: 1.2rem; }
+:where(.win) .followups li { margin: 0.3rem 0; }
+:where(.win) .followups li button { margin-left: 0.6rem; }
+:where(.win) .followups p { margin: 0; }
+</style>
+<style>
+/* The page around the app. Sizes in px: the app's own text-size button changes rem. */
+body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-height:1.55; font-size:17px; color-scheme:light;
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif; }
+.page { max-width:1320px; margin:0 auto; padding:28px clamp(12px,2.6vw,36px); display:grid; gap:20px clamp(20px,3vw,44px);
+  grid-template-columns:minmax(0,290px) minmax(0,1fr); align-items:center; min-height:100dvh; }
+.intro h1 { font-size:clamp(34px,3.8vw,50px); line-height:1.08; letter-spacing:-.03em; margin:0 0 12px; }
+.intro p { margin:0 0 16px; max-width:560px; }
+.intro ul { list-style:none; margin:24px 0 0; padding:0; font-size:16px; }
+.intro li { padding:10px 0; border-top:1px solid #e7cdb6; } .intro li strong { display:block; } .intro li span { color:#5a544e; }
+.go { border:0; border-radius:13px; padding:10px 18px; font-size:17px; font-weight:600; background:#c2410c; color:#fff; cursor:pointer; }
+.go:hover { background:#9f340a; }
+.stage { position:relative; height:calc(100dvh - 210px); min-height:500px; max-height:800px; overflow:hidden; border-radius:18px; background:#f3cfae;
+  box-shadow:0 18px 50px #7c2d1226; }
+.win { position:absolute; left:0; top:0; transform-origin:0 0; transition:transform 1.1s cubic-bezier(.6,0,.2,1), height 1.1s cubic-bezier(.6,0,.2,1), border-radius 1.1s;
+  overflow:hidden; font-size:1rem; }
+.stage.out .win { border-radius:18px; box-shadow:0 14px 44px #7c2d1240; }
+.stage.measuring .win { transition:none; }
+.win .dialog-backdrop { position:absolute; } .win .dialog.wide { max-height:92%; } .win .toast { position:absolute; }
+.win textarea[readonly] { cursor:default; }
+/* The tour: a light on one part, and a card that says what it is */
+.light { position:absolute; z-index:20; border-radius:14px; pointer-events:none; opacity:0; border:3px solid #f97316; box-shadow:0 0 0 3000px #0009; transition:opacity .3s; }
+.light.on { opacity:1; } .light.clear { box-shadow:none; }
+.about { position:absolute; z-index:25; left:0; top:0; width:min(350px,calc(100% - 20px)); padding:14px 17px 15px; border-radius:16px; background:#fff; color:#141414; border:2px solid #f97316;
+  box-shadow:0 10px 34px #0006; opacity:0; visibility:hidden; transition:opacity .3s; font-size:17px; line-height:1.45; }
+.about.on { opacity:1; visibility:visible; } .about b { display:block; font-size:19px; line-height:1.3; margin-bottom:3px; } .about small { float:right; font-size:14px; color:#6b635c; margin:2px 0 0 10px; }
+.steer { display:flex; gap:8px; flex:none; } .steer button { border:1px solid #dcb795; border-radius:12px; background:#fff; padding:9px 14px; font-size:15.5px; font-weight:600; cursor:pointer; color:#141414; }
+.steer button:hover { background:#ffe6d1; } .steer .next { background:#c2410c; border-color:#c2410c; color:#fff; } .steer .next:hover { background:#9f340a; }
+/* The pretend visitor's pointer */
+.hand { position:absolute; z-index:30; left:0; top:0; width:34px; height:34px; opacity:0; pointer-events:none; transition:transform .9s cubic-bezier(.4,0,.2,1), opacity .25s; filter:drop-shadow(0 2px 3px #0006); }
+.hand.on { opacity:1; } .hand svg { display:block; width:34px; height:34px; transition:scale .12s; transform-origin:6px 4px; } .hand.press svg { scale:.78; }
+.hand::before { content:""; position:absolute; left:-13px; top:-15px; width:38px; height:38px; border-radius:50%; border:4px solid #f97316; opacity:0; scale:.3; } .hand.press::before { opacity:1; scale:1; transition:scale .25s; }
+.strip { padding-top:14px; text-align:center; }
+.top { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:52px; margin-bottom:8px; }
+.say { margin:0; text-align:left; text-wrap:balance; font-size:17px; font-weight:600; line-height:1.4; }
+.pick { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+.pick button { border:1px solid #dcb795; border-radius:12px; background:#fff; padding:8px 13px; font-size:15.5px; font-weight:600; cursor:pointer; color:#141414; }
+.pick button:hover { background:#ffe6d1; } .zoom { flex:none; border:0; border-radius:12px; padding:9px 14px; font-size:15.5px; font-weight:600; cursor:pointer; background:#141414; color:#fff; } .zoom:hover { background:#38322d; }
+.small-print { margin:10px 0 0; font-size:14.5px; color:#5a544e; }
+@media (max-width:900px) {
+  .page { grid-template-columns:minmax(0,1fr); min-height:0; padding-top:18px; align-items:start; }
+  .intro ul { display:none; } .intro p { margin-bottom:10px; } .intro h1 { margin-bottom:6px; }
+  .stage { height:calc(100dvh - 330px); min-height:430px; }
+  .stage.going { height:calc(100dvh - 196px); }
+  .top { flex-wrap:wrap; gap:8px; } .say { flex:1 1 170px; } .about { font-size:16px; }
+  .pick { flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; margin:0 -12px; padding:3px 12px; scrollbar-width:none; } .pick button { flex:none; }
+}
+@media (prefers-reduced-motion:reduce) { .win, .hand { transition:none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="intro">
+    <h1>Meet Denada</h1>
+    <p>She’s a friendly AI assistant that lives on your own computer. She helps with letters, emails and everyday questions, in plain words.</p>
+    <button class="go" id="tour" type="button">Show me around</button>
+    <ul>
+      <li><strong>Private</strong><span>Your chats stay on your computer.</span></li>
+      <li><strong>Careful</strong><span>She writes the email. You press Send.</span></li>
+      <li><strong>Full of life</strong><span>Every move she makes is drawn live, in code.</span></li>
+    </ul>
+  </section>
+  <section aria-label="Denada demo">
+    <div class="stage" id="stage"><div class="win empty mascot-on" id="win" data-theme="denada">
+  <aside id="sidebar" aria-label="Your conversations">
+    <button id="new-chat" class="new-chat" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      New chat
+    </button>
+
+    <div id="tidy" class="tidy" hidden>
+      <p id="tidy-text">Your saved conversations are taking up a lot of space.</p>
+      <div class="tidy-actions">
+        <button id="tidy-compact" type="button" class="tidy-button">Shorten old chats</button>
+        <button id="tidy-remove" type="button" class="tidy-button">Remove old chats</button>
+        <button id="tidy-later" type="button" class="tidy-link">Not now</button>
+      </div>
+    </div>
+
+    <nav id="chat-list" class="chat-list"></nav>
+    <p id="no-chats" class="no-chats">Your conversations will appear here.</p>
+
+    <button id="open-settings" class="side-link" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+      Settings
+    </button>
+    <button id="open-memory" class="side-link" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>
+      What I know about you
+    </button>
+  </aside>
+  <div class="main-column">
+    <header class="bar">
+      <button id="toggle-sidebar" class="ghost" type="button" title="Show or hide your conversations">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></svg>
+        <span>Chats</span>
+      </button>
+      <div class="style-picker">
+        <button id="style-button" class="ghost picker" type="button" aria-haspopup="true" aria-expanded="false"
+                title="Choose how I answer">
+          <span id="style-label">⚡ Quick answers</span> <span aria-hidden="true">▾</span>
+        </button>
+        <div id="style-menu" class="menu" role="menu" hidden>
+          <button class="menu-item" type="button" role="menuitem" data-style="quick">
+            <strong>⚡ Quick answers</strong><span>A fast answer, for everyday questions</span>
+          </button>
+          <button class="menu-item" type="button" role="menuitem" data-style="think">
+            <strong>💭 Think it through</strong><span id="think-note">Takes its time to do its best, for tricky questions, letters and plans</span>
+          </button>
+        </div>
+      </div>
+      <select id="model-choice" class="model-choice" title="Which model answers" hidden></select>
+      <div class="controls">
+        <button id="text-size" class="ghost" type="button" title="Make the text bigger or smaller">
+          <span class="a-small" aria-hidden="true">A</span><span class="a-big" aria-hidden="true">A</span>
+          <span id="text-size-label">Normal</span>
+        </button>
+        <button id="theme" class="ghost" type="button" title="Change colours">
+          <span id="theme-icon" aria-hidden="true">◐</span>
+          <span id="theme-label">Automatic</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="offline-note" class="battery-note" role="status" hidden>
+      <span>📡 No internet right now. I can still chat and help, but I can't look things up or check the weather or news.</span>
+    </div>
+    <div id="battery-note" class="battery-note" role="status" hidden>
+      <span>🔋 Your battery is getting low. Plug in your laptop soon so we're not interrupted.</span>
+      <button id="battery-note-close" type="button" aria-label="Hide this message">✕</button>
+    </div>
+
+    <main id="scroller">
+      <section id="welcome" class="welcome">
+        <div class="logo" aria-hidden="true"></div>
+        <div id="welcome-mascot" class="mascot-hero" aria-hidden="true"></div>
+        <h1>How can I help you today?</h1>
+        <div id="followups" class="followups" hidden></div>
+        <div class="chips">
+          <button class="chip" type="button" data-prompt="Help me write a friendly letter to a friend." data-variety="letter">
+            <strong>Write a letter</strong><span>to a friend or family</span>
+          </button>
+          <button class="chip" type="button" data-prompt="Suggest an easy dinner recipe I can make tonight." data-variety="recipe">
+            <strong>Suggest a recipe</strong><span>for dinner tonight</span>
+          </button>
+          <button class="chip" type="button" data-prompt="Explain in simple words how a smartphone connects to the internet." data-variety="explain">
+            <strong>Explain something</strong><span>in simple words</span>
+          </button>
+          <button class="chip" type="button" data-prompt="What's the weather going to be like today and tomorrow?">
+            <strong>Today's weather</strong><span>where you live</span>
+          </button>
+          <button class="chip" type="button" data-prompt="What are the main news stories today?">
+            <strong>Today's news</strong><span>the main stories</span>
+          </button>
+          <button class="chip" type="button" data-fill="Is this a scam?&#10;&#10;">
+            <strong>Is this a scam?</strong><span>paste a message to check</span>
+          </button>
+        </div>
+      </section>
+      <div id="chat" class="chat" aria-live="polite"></div>
+    </main>
+
+    <footer class="dock">
+      <div id="dock-mascot" class="mascot-small" aria-hidden="true" title="Denada"></div>
+      <div id="attachment" class="attachment" hidden>
+        <span>📎 <span id="attachment-name"></span></span>
+        <button id="attachment-remove" type="button" aria-label="Remove the attached document">✕</button>
+      </div>
+      <p id="attachment-note" class="attachment-note" hidden></p>
+      <form id="composer" autocomplete="off">
+        <button id="attach" type="button" class="round plain" title="Attach a photo or a document"
+                aria-label="Attach a document">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5 12.4 19a5 5 0 0 1-7.1-7.1l7.8-7.7a3.3 3.3 0 0 1 4.7 4.7l-7.8 7.7a1.7 1.7 0 0 1-2.4-2.4l7.2-7.1"/></svg>
+        </button>
+        <textarea id="input" rows="1" placeholder="Message Denada…" aria-label="Your message"></textarea>
+        <button id="send" type="submit" class="round" title="Send" aria-label="Send">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+        </button>
+        <button id="stop" type="button" class="round" title="Stop" aria-label="Stop" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>
+        </button>
+      </form>
+      <p class="note">Denada runs privately on this computer. It can make mistakes, so check important things.
+        <button id="open-about" type="button" class="link-button">ⓘ What I'm good at</button></p>
+    </footer>
+  </div>
+
+  <div id="settings" class="dialog-backdrop" hidden>
+    <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="mascot-dialog" data-mood="curious" aria-hidden="true"></div>
+      <h2 id="settings-title">Settings</h2>
+      <fieldset class="choice-group">
+        <legend>Colours</legend>
+        <label><input type="radio" name="theme" value="auto"> Match my computer</label>
+        <label><input type="radio" name="theme" value="light"> Light</label>
+        <label><input type="radio" name="theme" value="dark"> Dark</label>
+        <label><input type="radio" name="theme" value="denada"> Denada (orange, white and black)</label>
+      </fieldset>
+      <fieldset class="choice-group">
+        <legend>Text size</legend>
+        <label><input type="radio" name="text_size" value="normal"> Normal</label>
+        <label><input type="radio" name="text_size" value="large"> Large</label>
+        <label><input type="radio" name="text_size" value="larger"> Larger</label>
+      </fieldset>
+      <fieldset class="choice-group">
+        <legend>How I answer</legend>
+        <label><input type="radio" name="answer_style" value="quick"> ⚡ Quick answers</label>
+        <label><input type="radio" name="answer_style" value="think"> 💭 Think it through</label>
+      </fieldset>
+      <fieldset class="choice-group extras-group">
+        <legend>Extra abilities</legend>
+        <p class="muted-line small">Switch these on if you'd like them. I'll also offer them when they'd help.</p>
+        <p class="muted-line small extras-warning">Good to know: I'm a small assistant that lives on this computer.
+          The more abilities you switch on, the more likely I am to mix things up or be slower. Switch on only
+          the ones you'll use, and check anything important (amounts, dates, letters) before relying on it.</p>
+        <div id="extras-list" class="extras-list"></div>
+      </fieldset>
+      <div class="email-box">
+        <strong>Email</strong>
+        <p id="email-state" class="muted-line small">Not connected.</p>
+        <button id="email-open" type="button" class="secondary-button">Connect my email</button>
+        <button id="email-disconnect" type="button" class="secondary-button" hidden>Disconnect</button>
+      </div>
+      <div class="email-box">
+        <strong>Outlook calendar</strong>
+        <p id="calendar-state" class="muted-line small" role="status">Not connected.</p>
+        <button id="calendar-connect" type="button" class="secondary-button">Connect Outlook calendar</button>
+        <button id="calendar-disconnect" type="button" class="secondary-button" hidden>Disconnect calendar</button>
+      </div>
+      <button id="settings-memory" type="button" class="secondary-button wide-button">What I know about you…</button>
+      <div class="help-box">
+        <button id="show-storage" type="button" class="secondary-button">Check storage</button>
+        <div id="storage-details" class="muted-line small" aria-live="polite" hidden></div>
+      </div>
+      <div class="help-box">
+        <strong>Something not working?</strong>
+        <p>I can make a small report for <span class="gift-person">the person who gave you this assistant</span>.
+           It has no conversations or personal details in it.</p>
+        <button id="help-report" type="button" class="secondary-button wide-button">Make a help report</button>
+        <p id="help-done" class="muted-line" hidden></p>
+      </div>
+      <p id="about-line" class="muted-line small"></p>
+      <div class="dialog-actions">
+        <button id="settings-close" type="button" class="primary-button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="memory" class="dialog-backdrop" hidden>
+    <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="memory-title">
+      <div class="mascot-dialog" data-mood="notes" aria-hidden="true"></div>
+      <h2 id="memory-title">What I know about you</h2>
+      <p>This stays on this computer. Change or remove anything you like.</p>
+      <div class="field-row">
+        <label>Your name <input id="profile-name" type="text" maxlength="60" autocomplete="off"></label>
+        <label>Your town <input id="profile-town" type="text" maxlength="60" autocomplete="off"
+               placeholder="for the weather"></label>
+      </div>
+      <ul id="fact-list" class="fact-list"></ul>
+      <p id="no-facts" class="muted-line">Nothing yet. Tell me about yourself and I'll remember.</p>
+      <form id="add-fact" class="add-fact">
+        <input id="new-fact" type="text" maxlength="200" placeholder="Add something, e.g. “My daughter is called Anna”">
+        <button type="submit" class="secondary-button">Add</button>
+      </form>
+      <div class="dialog-actions">
+        <button id="memory-close" type="button" class="primary-button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="about" class="dialog-backdrop" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="about-title">
+      <div class="mascot-dialog" data-mood="idea" aria-hidden="true"></div>
+      <h2 id="about-title">What I'm good at</h2>
+      <p class="about-text">I'm good at letters, plans, recipes, forms and everyday questions. I'm not suited to working through a whole book or a very long report at once. Like any AI, I can make mistakes, so please check important things, like health, money or legal matters, with someone you trust.</p>
+      <p class="about-text">I can look up and discuss the World English Bible offline. Try &ldquo;Read Psalm 23&rdquo; or &ldquo;Help me reflect on Romans 8:28.&rdquo;</p>
+      <p class="about-text">In a very long conversation I may forget the earliest parts. For something new, just start a
+        <strong>New chat</strong>. Everything stays saved either way.</p>
+      <div class="dialog-actions">
+        <button id="about-tour" type="button" class="secondary-button">Show me around again</button>
+        <button id="about-close" type="button" class="primary-button">OK</button>
+      </div>
+    </div>
+  </div>
+
+
+    </div><div class="light" id="light"></div><div class="about" id="card" role="status"><small id="card-count"></small><b id="card-title"></b><span id="card-text"></span></div><div class="hand" id="hand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2.5v16.2l4.3-4 2.8 6.6 3-1.3-2.8-6.4h6z" fill="#fff" stroke="#141414" stroke-width="1.6" stroke-linejoin="round"/></svg></div></div>
+    <div class="strip">
+      <div class="top"><p class="say" id="say" aria-live="polite">Pick an example, or take the tour.</p>
+        <div class="steer" id="steer" hidden><button type="button" id="end">End tour</button><button type="button" id="pause">Pause</button><button type="button" class="next" id="next">Next</button></div>
+        <button type="button" class="zoom" id="zoom">See the whole app</button></div>
+      <div class="pick" id="pick"></div>
+      <p class="small-print">Demo. The chats are examples written in advance. The real Denada can make mistakes.</p>
+    </div>
+  </section>
+</div>
+<script>
+'use strict';
+(function () {
+  const INK = '#1d1b1f', SKIN = '#ffe8da';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const S = Math.sin, PI2 = Math.PI * 2;
+  const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+  const track = (c, keys) => {
+    let i = 0;
+    while (i < keys.length - 2 && c >= keys[i + 1][0]) i++;
+    const [c0, a] = keys[i], [c1, b] = keys[i + 1], k = ease((c - c0) / (c1 - c0 || 1));
+    return Array.isArray(a) ? [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k] : a + (b - a) * k;
+  };
+  let uid = 0;
+  function costumeFor(date, country) {
+    const m = date.getMonth() + 1;
+    if (m === 12) return 'christmas';
+    return '';
+  }
+  const COSTUMES = {
+    christmas: `<path d="M46 70 Q58 16 120 12 Q162 14 178 48 Q160 36 144 40 Q156 54 154 70 Z" fill="#c62828"/>
+      <path d="M44 72 Q100 50 158 70" stroke="#fff" stroke-width="13" stroke-linecap="round" fill="none"/>
+      <circle cx="178" cy="50" r="9" fill="#fff"/>`,
+  };
+  const calcKeys = [0, 1, 2].map(r => [0, 1, 2].map(c => `<circle cx="${8 + c * 8}" cy="${-12 + r * 8}" r="2.6" fill="#9a9aa2"/>`).join('')).join('');
+  const HELD = {
+    magnifier: { hand: 'R', draw: `<path d="M0 0 L-9 -15" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-16" cy="-27" r="13" fill="rgba(190,225,255,.55)" stroke="${INK}" stroke-width="3.5"/>
+      <path d="M-23 -32 q4 -5 10 -4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>` },
+    umbrella: { hand: 'R', back: true, draw: `<path d="M0 10 L-34 -150" stroke="${INK}" stroke-width="3"/>
+      <path class="dn-a2" transform="translate(-34 -24)" d="M-58 -124 Q0 -182 58 -124 Q43 -132 29 -124 Q14 -132 0 -124 Q-14 -132 -29 -124 Q-43 -132 -58 -124 Z" stroke="${INK}" stroke-width="2"/>` },
+    pen: { hand: 'R', draw: `<path d="M0 0 L9 -20" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+      <path d="M9 -20 L11 -25" class="dn-as" stroke-width="4" stroke-linecap="round"/>` },
+    notepad: { hand: 'L', draw: `<rect x="-4" y="-30" width="44" height="40" rx="3" fill="#fff" stroke="${INK}" stroke-width="2"/>
+      <path class="dn-as" d="M4 -20 h28 M4 -12 h24 M4 -4 h28" stroke-width="2"/>` },
+    shield: { hand: 'L', draw: `<path d="M0 -30 L22 -22 V-2 Q22 16 0 26 Q-22 16 -22 -2 V-22 Z" class="dn-a" stroke="${INK}" stroke-width="2"/>
+      <path d="M0 -16 V2 M0 10 v1" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>` },
+    calendar: { hand: 'R', draw: `<rect x="-20" y="-46" width="40" height="40" rx="4" fill="#fff" stroke="${INK}" stroke-width="2"/>
+      <rect class="dn-a" x="-20" y="-46" width="40" height="11" rx="4"/>
+      <text data-p="calday" x="0" y="-13" text-anchor="middle" font-size="18" font-weight="700" fill="${INK}">1</text>` },
+  };
+  function figure(costume) {
+    const id = 'dn' + (uid++);
+    const eyeOpen = x => `<ellipse cx="${x}" cy="119" rx="11" ry="12.5" fill="#2b140a"/>
+      <ellipse cx="${x}" cy="120.5" rx="9" ry="10" fill="url(#${id}iris)"/><ellipse cx="${x}" cy="121.5" rx="4" ry="5" fill="#1a0c06"/>
+      <circle cx="${x - 3.5}" cy="115" r="2.8" fill="#fff"/>
+      <path d="M${x - 14} 111 Q${x} 102 ${x + 14} 110" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+    const eyeDown = x => `<path d="M${x - 13} 117 Q${x} 112 ${x + 13} 117" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="${x}" cy="123" rx="10" ry="6.5" fill="#2b140a"/><ellipse cx="${x}" cy="124" rx="8" ry="5" fill="url(#${id}iris)"/>
+      <circle cx="${x - 3}" cy="121.5" r="2" fill="#fff"/>`;
+    const arc = d => `<path d="${d}" stroke="#2b140a" stroke-width="3.6" fill="none" stroke-linecap="round"/>`;
+    const eyeUp = x => `<ellipse cx="${x}" cy="119" rx="11" ry="12.5" fill="#2b140a"/>
+      <ellipse cx="${x + 2}" cy="114" rx="8" ry="8.5" fill="url(#${id}iris)"/><circle cx="${x}" cy="111" r="2.4" fill="#fff"/>
+      <path d="M${x - 14} 111 Q${x} 102 ${x + 14} 110" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+    const eyeWide = x => `<ellipse cx="${x}" cy="119" rx="11.5" ry="13.5" fill="#fff" stroke="#2b140a" stroke-width="2.6"/>
+      <circle cx="${x}" cy="120" r="6.5" fill="url(#${id}iris)"/><circle cx="${x}" cy="120" r="2.8" fill="#1a0c06"/>
+      <circle cx="${x - 2.5}" cy="117" r="1.8" fill="#fff"/>`;
+    const eyeSad = (x, inner) => `<ellipse cx="${x}" cy="121" rx="10.5" ry="11" fill="#2b140a"/>
+      <ellipse cx="${x}" cy="122.5" rx="8.5" ry="9" fill="url(#${id}iris)"/><circle cx="${x - 3}" cy="118" r="2.4" fill="#fff"/>
+      <path d="M${x - 14 * inner} 107 Q${x} 104 ${x + 14 * inner} 113" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+    const hand = `r="9" fill="${SKIN}" stroke="${INK}" stroke-width="2"`;
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '-15 -45 230 275');
+    svg.setAttribute('class', 'denada-figure');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = `
+      <defs><radialGradient id="${id}iris" cx="50%" cy="70%" r="65%">
+        <stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".3" style="stop-color:var(--dn-acc-2)"/><stop offset="1" style="stop-color:var(--dn-acc)"/>
+      </radialGradient></defs>
+      <g data-p="whole">
+        ${Object.entries(HELD).filter(([, v]) => v.back).map(([k, v]) => `<g data-p="${k}" display="none">${v.draw}</g>`).join('')}
+        <g data-touch="torso">
+        <path class="dn-top" d="M44 228 Q48 172 100 166 Q152 172 156 228 Z"/>
+        <path d="M86 167 L100 214 L114 167 Z" fill="#fff"/>
+        <path d="M86 166 L100 181 L93 188 L82 171 Z M114 166 L100 181 L107 188 L118 171 Z" fill="#fff" stroke="#d9d2cc" stroke-width="1"/>
+        <path class="dn-a2" d="M100 181 L96.5 187 L98.5 213 L101.5 213 L103.5 187 Z"/><path class="dn-a" d="M97 180 h6 l-1.5 6 h-3 Z"/>
+        <path d="M84 169 L96 201 L88 205 L72 177 Z M116 169 L104 201 L112 205 L128 177 Z" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>
+        </g>
+        <g data-p="head" data-touch="head">
+          <path class="dn-hair" d="M42 112 Q34 52 100 36 Q166 52 158 112 Q160 142 150 152 L50 152 Q40 142 42 112 Z"/>
+          <path class="dn-hair" data-p="lockL" d="M46 110 Q36 148 46 172 Q54 160 58 162 Q56 134 60 112 Z"/>
+          <path class="dn-hair" data-p="lockR" d="M154 110 Q164 148 154 172 Q146 160 142 162 Q144 134 140 112 Z"/>
+          <path d="M50 112 Q50 66 100 64 Q150 66 150 112 Q150 150 100 160 Q50 150 50 112 Z" fill="${SKIN}" stroke="${INK}" stroke-width="2"/>
+          <ellipse cx="64" cy="136" rx="8" ry="4" fill="#ff9e8a" opacity=".22"/><ellipse cx="136" cy="136" rx="8" ry="4" fill="#ff9e8a" opacity=".22"/>
+          <g data-p="eyes">
+            <g data-e="open">${eyeOpen(76)}${eyeOpen(124)}</g>
+            <g data-e="down">${eyeDown(76)}${eyeDown(124)}</g>
+            <g data-e="closed">${arc('M63 119 Q76 108 89 119')}${arc('M111 119 Q124 108 137 119')}</g>
+            <g data-e="up">${eyeUp(76)}${eyeUp(124)}</g>
+            <g data-e="wide">${eyeWide(76)}${eyeWide(124)}</g>
+            <g data-e="sad">${eyeSad(76, 1)}${eyeSad(124, -1)}</g>
+          </g>
+          <g data-m="smile"><path d="M93 141 Q100 147 107 141" stroke="#8f2f15" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+          <g data-m="open"><path d="M92 139 Q100 152 108 139 Z" fill="#8f2f15"/><path d="M96 145 Q100 149 104 145" fill="#ff8a7a"/></g>
+          <g data-m="small"><ellipse cx="100" cy="143" rx="3" ry="2.4" fill="#8f2f15"/></g>
+          <g data-m="oh"><ellipse cx="100" cy="143" rx="4" ry="5" fill="#8f2f15"/></g>
+          <g data-m="chew"><ellipse cx="100" cy="143" rx="6" ry="4" fill="#8f2f15"/></g>
+          <g data-m="pout"><path d="M94 144 Q97 140 100 143 Q103 140 106 144" stroke="#8f2f15" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+          <g data-m="tongue"><path d="M94 142 Q100 145 106 141" stroke="#8f2f15" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M101 143 q2 6 6.5 3.5 q1.5 -2.5 -1 -5 Z" fill="#ff7c7c" stroke="#8f2f15" stroke-width="1.2"/></g>
+          <g data-m="grin"><path d="M89 139 Q100 151 111 139" stroke="#8f2f15" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+          <g data-m="cat"><path d="M92 141 Q96 146 100 141 Q104 146 108 141" stroke="#8f2f15" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+          <g data-m="flat"><path d="M95 144 h10" stroke="#8f2f15" stroke-width="2.6" stroke-linecap="round"/></g>
+          <g data-p="blush" display="none"><ellipse cx="64" cy="134" rx="11" ry="5.5" fill="#ff7f7f" opacity=".5"/>
+            <ellipse cx="136" cy="134" rx="11" ry="5.5" fill="#ff7f7f" opacity=".5"/></g>
+          <g data-m="confident"><path d="M92 140 Q101 147 109 138" stroke="#8f2f15" stroke-width="2.8" fill="none" stroke-linecap="round"/></g>
+          <path class="dn-hair" d="M44 112 Q40 50 104 42 Q160 48 157 106 Q150 86 140 84 Q142 96 136 102 Q130 78 112 74 Q116 90 104 98 Q104 80 88 74 Q88 92 72 100 Q76 84 66 82 Q54 92 44 112 Z"/>
+          <path d="M70 62 Q90 50 112 52" stroke="#4d4855" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
+          <path class="dn-hair" data-p="ahoge" d="M106 44 Q110 22 132 22 Q114 30 110 46 Z"/>
+          <g transform="translate(142 78) rotate(-35)"><rect class="dn-a2" x="-11" y="-4" width="22" height="8" rx="4"/></g>
+          <g data-p="glasses" display="none"><g fill="none" stroke="${INK}" stroke-width="2.4"><circle cx="76" cy="120" r="16"/><circle cx="124" cy="120" r="16"/>
+            <path d="M92 118 Q100 114 108 118"/></g></g>
+          <path data-p="sweat" display="none" d="M150 92 q-5 8 0 11 q5 -3 0 -11 Z" fill="#9fd3ff" stroke="#4a90c8" stroke-width="1"/>
+          <g data-p="costume">${COSTUMES[costume] || ''}</g>
+        </g>
+        <g data-p="book" display="none">
+          <path d="M58 180 Q80 172 100 180 Q120 172 142 180 L142 214 Q120 206 100 214 Q80 206 58 214 Z" fill="#fff" stroke="${INK}" stroke-width="2"/>
+          <path d="M100 180 V214" stroke="${INK}" stroke-width="1.5"/>
+          <path class="dn-as" d="M66 188 h26 M66 194 h22 M66 200 h26 M108 188 h26 M108 194 h22" stroke-width="2"/>
+          <path data-p="page" d="M100 180 Q120 172 140 180 L140 212 Q120 204 100 212 Z" fill="#faf6f0" stroke="#bbb" stroke-width="1"/>
+        </g>
+        <g data-p="console" display="none"><rect x="-38" y="-20" width="76" height="40" rx="14" fill="#2a2a2e"/>
+          <rect class="dn-a2" x="-16" y="-14" width="32" height="22" rx="3"/>
+          <path d="M-10 0 l5 -6 5 4 6 -8 4 10" stroke="#fff" stroke-width="2" fill="none"/></g>
+        <path class="dn-sleeve" data-p="armL" data-touch="leftArm" stroke-width="15" stroke-linecap="round" fill="none"/>
+        <path class="dn-sleeve" data-p="armR" data-touch="rightArm" stroke-width="15" stroke-linecap="round" fill="none"/>
+        <g data-p="stickL" display="none"><rect class="dn-a2" x="-11" y="-63" width="22" height="66" rx="11" opacity=".18"/><rect class="dn-a2" x="-7" y="-59" width="14" height="58" rx="7" opacity=".35"/><rect class="dn-a2" x="-3.5" y="-56" width="7" height="52" rx="3.5"/><rect x="-1.2" y="-52" width="2.4" height="44" rx="1.2" fill="#fff" opacity=".7"/></g>
+        <g data-p="stickR" display="none"><rect class="dn-a2" x="-11" y="-63" width="22" height="66" rx="11" opacity=".18"/><rect class="dn-a2" x="-7" y="-59" width="14" height="58" rx="7" opacity=".35"/><rect class="dn-a2" x="-3.5" y="-56" width="7" height="52" rx="3.5"/><rect x="-1.2" y="-52" width="2.4" height="44" rx="1.2" fill="#fff" opacity=".7"/></g>
+        <g data-p="mug" display="none"><path d="M-16 -14 h32 v22 q0 10 -10 10 h-12 q-10 0 -10 -10 Z" fill="#fff" stroke="${INK}" stroke-width="2"/>
+          <rect class="dn-a2" x="-16" y="-4" width="32" height="5"/></g>
+        ${Object.entries(HELD).filter(([, v]) => !v.back).map(([k, v]) => `<g data-p="${k}" display="none">${v.draw}</g>`).join('')}
+        <circle data-p="handL" data-touch="leftArm" ${hand}/><circle data-p="handR" data-touch="rightArm" ${hand}/>
+        <g data-p="laptop" display="none"><rect x="54" y="180" width="92" height="46" rx="6" fill="#d5dae1" stroke="${INK}" stroke-width="2"/>
+          <rect x="57" y="182" width="86" height="3" rx="1.5" fill="#fff"/><circle class="dn-a2" cx="100" cy="203" r="5.5"/></g>
+        <g data-p="thumb" display="none"><rect x="-4.5" y="-19" width="9" height="13" rx="4.5" fill="${SKIN}" stroke="${INK}" stroke-width="2"/></g>
+      </g>
+      <g data-p="fx"></g>`;
+    const parts = {};
+    svg.querySelectorAll('[data-p]').forEach(el => { parts[el.dataset.p] = el; });
+    parts.eyeSets = [...svg.querySelectorAll('[data-e]')];
+    parts.mouths = [...svg.querySelectorAll('[data-m]')];
+    return { svg, parts };
+  }
+  function armTap(t, side) {
+    const turn = ease(t / .18) * (1 - ease((t - .6) / .5));
+    return { energy: .14, tilt: 9 * side * turn, gaze: [3 * side * turn, 1],
+      eyes: 'open', mouth: 'smile',
+      L: [76 - (side < 0 ? 12 * turn : 0), 196 - (side < 0 ? 27 * turn : 0)],
+      R: [124 + (side > 0 ? 12 * turn : 0), 196 - (side > 0 ? 27 * turn : 0)] };
+  }
+  const ACTS = {
+    idle: t => ({ energy: .12, tilt: S(t * 1.1) * 2, eyes: 'open', mouth: 'smile', L: [76, 196], R: [124, 196] }),
+    attentive: t => ({ energy: .13, tilt: 4 + S(t * .8) * 1.5, eyes: 'open', mouth: 'smile',
+      L: [76, 196], R: [124, 196] }),
+    waitingPrompt: t => ({ energy: .09, body: 1, tilt: 4 + S(t * .85) * .8, headY: 1,
+      eyes: 'open', gaze: [1.4, 1.1], mouth: 'smile', L: [77, 196], R: [123, 196] }),
+    hello: t => ({ energy: .75, body: -Math.abs(S(t * 3)) * 3, tilt: S(t * 3) * 5, eyes: 'open', mouth: 'smile',
+      L: [76, 194], R: [152 + S(t * 11) * 9, 112 + Math.abs(S(t * 11)) * 4] }),
+    typing: t => { const k = S(t * 26);
+      return { energy: .45, body: S(t * 3) * 1.2, tilt: S(t * 1.7) * 2.5, headY: 2, eyes: 'down', mouth: 'small', prop: 'laptop',
+        L: [80 + Math.max(0, k) * 2, 196 - Math.max(0, k) * 4], R: [120 - Math.max(0, -k) * 2, 196 - Math.max(0, -k) * 4], fx: 'dots' }; },
+    glow: t => { const b = t * PI2 * 1.1, s = S(b), up = Math.abs(Math.cos(b));
+      return { energy: 1, body: -Math.abs(S(b)) * 8, tilt: s * 9, eyes: 'closed', mouth: 'open', prop: 'sticks',
+        L: [64 + s * 24, 112 - up * 12], R: [136 + s * 24, 112 - up * 12], stick: s * 38, fx: 'notes' }; },
+    game: t => { const c = t % 3.4, win = c > 2.7 ? ease((c - 2.7) / 0.25) * (1 - ease((c - 3.15) / 0.25)) : 0;
+      return { energy: .5, body: -win * 10, tilt: S(t * 2.3) * 3 * (1 - win), headY: 2 * (1 - win),
+        eyes: win > .5 ? 'closed' : 'down', mouth: win > .5 ? 'open' : 'confident', prop: 'console',
+        L: [80 + S(t * 31) * 2 - win * 6, 188 - win * 70], R: [120 + S(t * 23 + 1) * 2 + win * 6, 188 - win * 70], fx: win > .3 ? 'plus' : '' }; },
+    research: t => ({ energy: .2, body: S(t * 2), tilt: S(t * 1.3) * 3, headY: 3, eyes: 'down', mouth: 'smile', prop: 'book', glasses: true,
+      flip: (t % 2.6) / 2.6, L: [60, 198], R: [140, 198] }),
+    tea: t => { const c = (t % 4) / 4, sip = c < .25 ? ease(c / .25) : c < .55 ? 1 : c < .78 ? 1 - ease((c - .55) / .23) : 0;
+      const drink = c > .3 && c < .52 ? S((c - .3) / .22 * Math.PI) : 0, my = 196 - sip * 39;
+      return { energy: .15, body: S(t * 1.5), tilt: S(t * 1.2) * 4 * (1 - sip) - sip * 2 - drink * 4, headY: -drink * 1.5,
+        eyes: 'closed', mouth: sip > .7 ? 'small' : 'smile', prop: 'mug', mug: [100, my], mugTilt: -sip * 10 - drink * 14,
+        L: [80, my + 2], R: [120, my + 2], fx: sip < .5 ? 'steam' : '' }; },
+    armTapLeft: t => armTap(t, -1),
+    armTapRight: t => armTap(t, 1),
+    bellyPoke: t => {
+      const recoil = ease(t / .16) * (1 - ease((t - .46) / .55));
+      return { energy: .2, body: -6 * recoil, headY: -4 * recoil, tilt: -6 * recoil,
+        eyes: t < .36 ? 'wide' : 'closed', mouth: t < .36 ? 'oh' : 'grin',
+        L: [76 + 10 * recoil, 196 + 6 * recoil], R: [124 - 10 * recoil, 196 + 6 * recoil] };
+    },
+  };
+  Object.assign(ACTS,{
+    ponder: t => ({ energy: .15, tilt: -6 + S(t) * 2, eyes: 'up', mouth: 'flat', L: [76, 196], R: [112, 164], fx: 'question' }),
+    search: t => ({ energy: .4, tilt: S(t * 2) * 6, eyes: 'open', mouth: 'small', prop: 'magnifier',
+      L: [76, 196], R: [140 + S(t * 2) * 18, 150 + S(t * 4) * 8] }),
+    weather: t => ({ energy: .35, tilt: S(t * 1.3) * 4, eyes: 'open', mouth: 'smile', prop: 'umbrella',
+      L: [76, 196], R: [160, 182], fx: 'rain' }),
+    notes: t => ({ energy: .3, tilt: S(t * 1.6) * 3, headY: 2, eyes: 'down', mouth: 'smile', prop: 'notes',
+      L: [76, 190], R: [86 + track(t % 1, [[0, 0], [.85, 24], [1, 0]]), 180 + S(t * 18) * 2] }),
+    careful: t => ({ energy: .12, tilt: S(t * 1.2) * 2, eyes: 'open', mouth: 'flat', prop: 'shield',
+      L: [70, 182], R: [162, 160 + S(t * 3) * 2], fx: 'bang' }),
+    thumbsup: t => ({ energy: .6, tilt: S(t * 3) * 4, eyes: 'closed', mouth: 'grin', prop: 'thumb',
+      L: [76, 196], R: [150, 150 + S(t * 4) * 3], fx: 'sparkles' }),
+    proud: t => ({ energy: .3, body: -2, headY: -3, tilt: S(t) * 2, eyes: 'closed', mouth: 'confident',
+      L: [56, 204], R: [144, 204], fx: 'sparkle' }),
+  });
+  Object.assign(ACTS,{
+    giggle: t => ({ energy: .4, body: S(t * 18) * 1.2, tilt: 6 + S(t * 9) * 3, eyes: 'closed', mouth: 'smile', blush: true,
+      L: [80, 196], R: [104, 146 + S(t * 18) * 1.5], fx: 'sparkle' }),
+    headpat: t => ({ energy: .2, body: S(t * 2.5) * 1.5, headY: -2, tilt: S(t * 2.5) * 7, eyes: 'closed', mouth: 'cat', blush: true,
+      L: [92, 196], R: [108, 196], fx: 'hearts' }),
+    nod: t => ({ energy: .3, headY: Math.max(0, S(t * 9)) * 5, tilt: 2, eyes: 'closed', mouth: 'smile', L: [80, 196], R: [120, 196] }),
+    lookaround: t => { const c = (t % 3.6) / 3.6, x = track(c, [[0, 0], [.08, -3.5], [.35, -3.5], [.45, 0], [.55, 3.5], [.85, 3.5], [.95, 0], [1, 0]]);
+      return { energy: .12, tilt: x * 2, eyes: 'open', mouth: 'small', gaze: [x, 0], L: [76, 196], R: [124, 196] }; },
+    fixhair: t => { const c = (t % 2.6) / 2.6, up = c < .3 ? ease(c / .3) : c < .7 ? 1 : 1 - ease((c - .7) / .3);
+      return { energy: .15, tilt: -6 * up, eyes: up > .5 ? 'closed' : 'open', mouth: 'smile',
+        L: [76, 196], R: [124 + 26 * up, 196 - 92 * up + S(t * 6) * 3 * up] }; },
+    peek: t => ({ energy: .25, lean: 10, tilt: 12 + S(t * 2) * 2, eyes: 'open', mouth: 'smile', gaze: [2.5, 0],
+      L: [60, 150 + S(t * 9) * 6], R: [124, 196] }),
+  });
+  Object.assign(ACTS,{
+    bubbles: t => { const c = (t % 1.6) / 1.6, puff = c > .15 && c < .55;
+      return { energy: .25, tilt: 9, headY: 1, eyes: 'open', gaze: [3, 1], mouth: puff ? 'oh' : 'small', blush: puff,
+        body: -track(c, [[0, 0], [.15, 0], [.23, 1], [.47, 1], [.55, 0], [1, 0]]), L: [80, 196], R: [122, 170], fx: 'bubbles' }; },
+    mail: t => ({ energy: .35, tilt: S(t * 2) * 4, eyes: 'open', mouth: 'smile', L: [90, 166], R: [110, 166], fx: 'envelope' }),
+  });
+  Object.assign(ACTS,{
+  });
+  function show(el, on) { el.setAttribute('display', on ? 'inline' : 'none'); }
+  function arm(sh, h, out) {
+    return `M${sh[0]} ${sh[1]} Q${(sh[0] + h[0]) / 2 + out * 14} ${(sh[1] + h[1]) / 2 + 8} ${h[0]} ${h[1]}`;
+  }
+  function fx(p, t) {
+    switch (p.fx) {
+      case 'dots': return [0, 1, 2].map(i => `<circle class="dn-a" cx="${170 + i * 13}" cy="62" r="4.5" opacity="${.3 + .7 * Math.max(0, S(t * 6 - i))}"/>`).join('');
+      case 'notes': return [0, .5].map(o => { const k = (t * .7 + o) % 1, x = (o ? 18 : 176) + k * 14, y = 80 - k * 50;
+        return `<g opacity="${S(k * Math.PI)}"><path d="M${x} ${y} v-14 l9 -3 v12" class="dn-as" stroke-width="2.4" fill="none"/>
+          <circle class="dn-a" cx="${x - 2}" cy="${y}" r="3.4"/><circle class="dn-a" cx="${x + 7}" cy="${y - 3}" r="3.4"/></g>`; }).join('');
+      case 'plus': return `<text class="dn-a" x="150" y="${70 - (t % 1) * 20}" font-size="18" font-weight="700">+1</text>`;
+      case 'steam': return [0, 1, 2].map(i => { const k = (t * .5 + i / 3) % 1;
+        return `<path d="M${92 + i * 8} ${p.mug[1] - 16 - k * 16} q-4 -6 0 -12" stroke="#c9bfb7" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="${S(k * Math.PI) * .9}"/>`; }).join('');
+      case 'sparkles': return [[176, 70, 0], [24, 86, .5], [180, 150, .25]].map(([x, y, o]) => { const s = S(((t * 1.5 + o) % 1) * Math.PI);
+        return `<path class="dn-a2" transform="translate(${x} ${y}) scale(${s})" d="M0 -11 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>`; }).join('');
+      case 'sparkle': return `<path class="dn-a2" transform="translate(172 74) scale(${S((t * 1.2 % 1) * Math.PI)})" d="M0 -11 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>`;
+      case 'bubbles': { const RX = 107, RY = 141;
+        return [0, 1, 2, 3, 4].map(i => {
+            const age = (((t - .5) / 8 + i / 5) % 1 + 1) % 1;
+            const x = RX + 8 + age * 70 + S(t * 2.2 + i * 1.7) * 5, y = RY - 4 - age * 175, r = 3 + Math.min(1, age * 4) * 11;
+            return `<g opacity="${(age < .04 ? age / .04 : 1) * (1 - Math.max(0, age - .78) * 4.5)}"><circle cx="${x}" cy="${y}" r="${r}" fill="#d7f0ff" fill-opacity=".5" stroke="#5aa9dc" stroke-width="2"/>` +
+              `<circle cx="${x - r * .35}" cy="${y - r * .35}" r="${r * .22}" fill="#fff" stroke="none" opacity=".9"/></g>`; }).join('') +
+          `<path d="M122 170 L${RX + 4} ${RY + 9}" stroke="#c98b2e" stroke-width="3.5" stroke-linecap="round"/>` +
+          `<ellipse cx="${RX + 6}" cy="${RY}" rx="5" ry="8" fill="#d7f0ff" fill-opacity=".5" stroke="#c98b2e" stroke-width="3"/>`; }
+      case 'envelope': return `<g transform="translate(100 154)"><rect x="-17" y="-11" width="34" height="23" rx="2" fill="#fff" stroke="#556" stroke-width="1.8"/>
+          <path d="M-17 -11 L0 3 L17 -11" fill="none" stroke="#556" stroke-width="1.8"/><path transform="translate(14 -14) scale(.5)" d="M0 6 C-12 -2 -8 -12 0 -6 C8 -12 12 -2 0 6 Z" fill="#e63946"/></g>`;
+      case 'question': return `<text class="dn-a" x="162" y="66" font-size="${26 + S(t * 4) * 3}" font-weight="700">?</text>`;
+      case 'bang': return `<text class="dn-a" x="164" y="66" font-size="${28 + Math.abs(S(t * 5)) * 4}" font-weight="800">!</text>`;
+      case 'hearts': return [0, .5].map(o => { const k = (t * .6 + o) % 1, x = (o ? 30 : 166) + S(k * 6) * 5, y = 100 - k * 70;
+        return `<path transform="translate(${x} ${y}) scale(${.8 + k * .5})" d="M0 6 C-12 -2 -8 -12 0 -6 C8 -12 12 -2 0 6 Z" fill="#e63946" opacity="${S(k * Math.PI)}"/>`; }).join('');
+      case 'rain': return Array.from({ length: 8 }, (_, i) => { const k = (t * 1.3 + i * .37) % 1, x = [0, 18, 36, 184, 196, 8, 28, 190][i];
+        return `<path d="M${x} ${-10 + k * 220} l-2 8" stroke="#6fb3e8" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>`; }).join('');
+      default: return '';
+    }
+  }
+  const SIDES = ['left', 'right'];
+  function offWindow(fig, off, peek = .6) {
+    const home = fig.svg.parentNode, box = home && home.getBoundingClientRect();
+    if (!box || !box.width) return 0;
+    const area = home.closest('.main-column, main, body').getBoundingClientRect();
+    const px = box.width / 230, middle = box.left + 115 * px;
+    const edge = fig.side === 'right' ? area.right - middle : middle - area.left;
+    const peekAt = edge - 12 * px, goneAt = edge + 85 * px;
+    const distance = off <= peek ? peekAt * off / peek : peekAt + (goneAt - peekAt) * (off - peek) / (1 - peek);
+    return fig.side === 'right' ? distance : -distance;
+  }
+  function mirrored(p) {
+    return { ...p, tilt: -(p.tilt || 0), gaze: p.gaze && [-p.gaze[0], p.gaze[1]],
+      L: p.R && [200 - p.R[0], p.R[1]], R: p.L && [200 - p.L[0], p.L[1]] };
+  }
+  function apply(fig, p, t, gentle) {
+    const P = fig.parts;
+    fig.side = p.side || null;
+    fig.gf = fig.gf == null ? (gentle ? .55 : 1) : lerp(fig.gf, gentle ? .55 : 1, .08);
+    const e = Math.max(.25, p.energy == null ? .5 : p.energy), g = e * fig.gf, beat = t * PI2 * 2.2;
+    const side = S(beat / 2), land = Math.abs(S(beat / 2)), squash = 1 - (1 - land) * .06 * g;
+    const flipX = p.flipX == null ? 1 : p.flipX;
+    const lean = p.lean || 0;
+    const away = p.off ? offWindow(fig, p.off, p.offPeek) : 0;
+    if (away !== fig.away) {
+      fig.svg.style.transform = away ? `translateX(${away}px)` : '';
+      fig.away = away;
+    }
+    P.whole.setAttribute('transform', `translate(${side * 7 * g + lean} ${(p.body || 0) - land * 4 * g}) rotate(${side * 4 * g} 100 228) ` +
+      `translate(100 228) scale(${(2 - squash) * flipX} ${squash}) translate(-100 -228)`);
+    const opacity = p.opacity ?? 1;
+    if (fig.opacity !== opacity) {
+      P.whole.setAttribute('opacity', opacity);
+      fig.opacity = opacity;
+    }
+    const tilt = (p.tilt || 0) + side * 8 * g;
+    P.head.setAttribute('transform', `rotate(${tilt} 100 158) translate(0 ${p.headY || 0})`);
+    const sp = fig.spring || (fig.spring = { a: tilt, v: 0, t });
+    const steps = Math.max(1, Math.min(4, Math.round((t - sp.t) * 30)));
+    sp.t = t;
+    for (let i = 0; i < steps; i++) { sp.v = (sp.v + (tilt - sp.a) * .18) * .78; sp.a += sp.v; }
+    const lag = (sp.a - tilt) * 1.6;
+    const hairMotion = p.sleeping ? .15 : 1;
+    P.lockL.setAttribute('transform', `rotate(${lag + S(t * 5) * 2 * hairMotion} 52 112)`);
+    P.lockR.setAttribute('transform', `rotate(${lag - S(t * 5) * 2 * hairMotion} 148 112)`);
+    P.ahoge.setAttribute('transform', `rotate(${lag * 1.8 + S(t * 7) * 6 * hairMotion} 108 44)`);
+    const blink = (t % 3.7) < .12 && p.eyes === 'open';
+    const gaze = p.gaze || [0, 0];
+    P.eyes.setAttribute('transform', `translate(${gaze[0].toFixed(1)} ${gaze[1].toFixed(1)})` +
+      (blink ? ' translate(0 119) scale(1 .1) translate(0 -119)' : ''));
+    P.eyeSets.forEach(el => show(el, el.dataset.e === p.eyes));
+    P.mouths.forEach(el => show(el, el.dataset.m === p.mouth));
+    show(P.glasses, p.glasses); show(P.sweat, p.sweat); show(P.blush, p.blush);
+    P.handL.setAttribute('cx', p.L[0]); P.handL.setAttribute('cy', p.L[1]);
+    P.handR.setAttribute('cx', p.R[0]); P.handR.setAttribute('cy', p.R[1]);
+    P.armL.setAttribute('d', arm([68, 184], p.L, -1)); P.armR.setAttribute('d', arm([132, 184], p.R, 1));
+    ['laptop', 'book', 'console', 'mug'].forEach(k => show(P[k], p.prop === k));
+    show(P.stickL, p.prop === 'sticks'); show(P.stickR, p.prop === 'sticks');
+    const scale = p.propScale == null ? 1 : p.propScale;
+    if (p.prop === 'sticks') {
+      P.stickL.setAttribute('transform', `translate(${p.L[0]} ${p.L[1]}) rotate(${p.stick - 18}) scale(${scale})`);
+      P.stickR.setAttribute('transform', `translate(${p.R[0]} ${p.R[1]}) rotate(${p.stick + 18}) scale(${scale})`);
+    }
+    if (p.prop === 'console') P.console.setAttribute('transform', `translate(${(p.L[0] + p.R[0]) / 2} ${(p.L[1] + p.R[1]) / 2 - 4}) scale(${scale})`);
+    if (p.prop === 'mug') P.mug.setAttribute('transform', `translate(${p.mug[0]} ${p.mug[1]}) rotate(${p.mugTilt || 0} 0 -14) scale(${scale})`);
+    if (p.prop === 'laptop' || p.prop === 'book') P[p.prop].setAttribute('opacity', scale);
+    if (p.prop === 'book') P.page.setAttribute('transform', `translate(100 0) scale(${Math.cos(Math.min(1, p.flip * 1.6) * Math.PI)} 1) translate(-100 0)`);
+    const held = p.prop === 'notes' ? ['notepad', 'pen'] : [p.prop];
+    for (const key in HELD) {
+      const on = held.includes(key);
+      show(P[key], on);
+      if (on) { const at = HELD[key].hand === 'L' ? p.L : p.R; P[key].setAttribute('transform', `translate(${at[0]} ${at[1]}) scale(${scale})`); }
+    }
+    show(P.thumb, p.prop === 'thumb');
+    if (p.prop === 'thumb') P.thumb.setAttribute('transform', `translate(${p.R[0]} ${p.R[1]})`);
+    const effects = fx(p, t);
+    if (effects !== fig.lastFx) { P.fx.innerHTML = effects; fig.lastFx = effects; }
+  }
+  const lerp = (a, b, k) => a + (b - a) * k;
+  function blend(a, b, k) {
+    const out = Object.assign({}, k < .5 ? a : b);
+    for (const key of ['body', 'tilt', 'headY', 'energy', 'lean']) out[key] = lerp(a[key] || 0, b[key] || 0, k);
+    out.L = [lerp(a.L[0], b.L[0], k), lerp(a.L[1], b.L[1], k)];
+    out.R = [lerp(a.R[0], b.R[0], k), lerp(a.R[1], b.R[1], k)];
+    out.opacity = lerp(a.opacity ?? 1, b.opacity ?? 1, k);
+    out.propScale = k < .5 ? 1 - k * 2 : (k - .5) * 2;
+    if (k < .9) out.fx = '';
+    return out;
+  }
+  const gentleQuery = matchMedia('(prefers-reduced-motion: reduce)');
+  const players = [];
+  let country = '', today = null, lastFrame = 0, running = false;
+  let firstRun = false;
+  const outfitNow = () => firstRun ? 'christmas' : costumeFor(today || new Date(), country);
+  const BLEND = .6;
+  const BREATHERS = [['lookaround', 3.6], ['fixhair', 2.6]];
+  const CALM = { idle: 1, attentive: 1, waitingPrompt: 1 };
+  const GAZE = { idle: 1, attentive: 1, curious: 1 };
+  const ONESHOT = { armTapLeft: 1, armTapRight: 1, bellyPoke: 1 };
+  let pointer = null;
+  addEventListener('pointermove', e => { pointer = [e.clientX, e.clientY]; }, { passive: true });
+  document.addEventListener('pointerleave', () => { pointer = null; });
+  const CONCENTRATING = { typing: 1, game: 1, calc: 1, notes: 1, research: 1 };
+  let onBattery = false;
+  const stats = { frames: 0, ms: 0 };
+  const MOMENTS = { armTapLeft: 1.35, armTapRight: 1.35, bellyPoke: 1.3, hello: 2.6, giggle: 2, headpat: 3, peek: 2.2, proud: 2.6, nod: 1.4 };
+  const LOOP = [['lookaround', 14, 17.6], ['research', 24, 38], ['tea', 48, 60], ['fixhair', 68, 70.6], ['game', 80, 104]];
+  const idlePlan = () => LOOP;
+  function idleActivity(elapsed, night, waiting, plan) {
+    const at = elapsed % 116;
+    for (const [act, from, to] of plan) if (at >= from && at < to) return act;
+    return 'idle';
+  }
+  const FIRST_PLAN = LOOP;
+  function seconds() { return performance.now() / 1000; }
+  function tick(now) {
+    if (document.hidden) { running = false; return; }
+    const shown = players.filter(pl => pl.visible());
+    if (!shown.length) { running = false; return; }
+    requestAnimationFrame(tick);
+    const s0 = now / 1000;
+    const topRank = Math.max(...shown.map(pl => pl.rank));
+    const moving = shown.filter(pl => pl.rank === topRank);
+    const calm = moving.every(pl => CALM[pl.act]);
+    const resting = calm && moving.every(pl => pl.act === 'sleepy' || s0 - pl.since > 6);
+    const gap = resting ? (onBattery ? 66 : 50) : calm ? (onBattery ? 50 : 33) : (onBattery ? 42 : 33);
+    if (now < lastFrame + gap - 8) return;
+    lastFrame = now - lastFrame > gap * 2 ? now : lastFrame + gap;
+    const started = performance.now();
+    const gentle = gentleQuery.matches || onBattery, t = (gentleQuery.matches ? .8 : 1) * now / 1000;
+    for (const pl of shown) {
+      const s = now / 1000;
+      if (pl.until && s > pl.until) {
+        const back = pl.back || 'idle';
+        if (back === 'working') pl.work(pl.workAct);
+        else pl.set(back);
+      }
+      if (pl.mode === 'working' && pl.workingSince && s - pl.workingSince > 40 * (pl.breathers + 1)) {
+        pl.breathers += 1;
+        const [move, secs] = BREATHERS[(pl.breathers - 1) % BREATHERS.length];
+        pl.flash(move, secs);
+      }
+      if (pl.mode === 'idle' && pl.rank === topRank && pl.idleSince !== null) {
+        const hour = new Date().getHours();
+        const next = pl.sleeping ? 'sleepy' : idleActivity(s - pl.idleSince, hour >= 22 || hour < 5, pl.waiting, pl.plan);
+        if (next === 'sleepy') pl.sleeping = true;
+        pl.change(next);
+      }
+      if (pl.rank < topRank) { if (now - (pl.last || 0) < (onBattery ? 119 : 77)) continue; }
+      pl.last = now;
+      const local = s - pl.since;
+      let current = ACTS[pl.act](ONESHOT[pl.act] ? local : t);
+      if (GAZE[pl.act] && !current.gaze && pointer) {
+        const box = pl.box(), dx = pointer[0] - (box.left + box.width / 2), dy = pointer[1] - (box.top + box.height * .35);
+        const far = Math.max(1, Math.hypot(dx, dy) / 60);
+        const want = [Math.max(-3.5, Math.min(3.5, dx / 60 / far * 3.5)), Math.max(-2.5, Math.min(2.5, dy / 60 / far * 2.5))];
+        pl.gaze = pl.gaze ? [lerp(pl.gaze[0], want[0], .35), lerp(pl.gaze[1], want[1], .35)] : want;
+        current.gaze = pl.gaze;
+      } else pl.gaze = null;
+      if (CONCENTRATING[pl.act]) {
+        if (s > (pl.tongueNext || 0)) {
+          pl.tongueNext = s + 2 + Math.random() * 4;
+          if (Math.random() < .4) pl.tongueUntil = s + 1.5 + Math.random() * 1.5;
+        }
+        if (s < (pl.tongueUntil || 0) && local > BLEND) current.mouth = 'tongue';
+      }
+      const blendTime = pl.act === 'sleepy' ? 1.5 : TOUCH_REACTIONS.has(pl.act) || pl.act === pl.poked ? .22
+        : pl.prev === 'sleepy' || pl.from?.sleeping ? 1 : BLEND;
+      const previousTime = ONESHOT[pl.prev] ? Math.max(0, pl.since - pl.prevSince) : t;
+      pl.blendTime = blendTime;
+      const sided = q => {
+        if (!q || q.off == null) return q;
+        if (!pl.way) pl.way = SIDES[Math.floor(Math.random() * SIDES.length)];
+        return pl.way === 'right' ? { ...mirrored(q), side: 'right' } : { ...q, side: 'left' };
+      };
+      current = sided(current);
+      const start = pl.from || sided(pl.prev && ACTS[pl.prev](previousTime));
+      const pose = start && local < blendTime ? blend(start, current, ease(local / blendTime)) : current;
+      if (local >= blendTime) pl.from = null;
+      pl.shown = pose;
+      apply(pl.fig, pose, t, gentle && !gentleQuery.matches ? 'battery' : gentle);
+    }
+    stats.frames += 1; stats.ms += performance.now() - started;
+  }
+  function wake() { if (!running && !document.hidden) { running = true; requestAnimationFrame(tick); } }
+  document.addEventListener('visibilitychange', wake);
+  const TOUCH_POSES = { head: 'headpat', torso: 'bellyPoke', leftArm: 'armTapLeft', rightArm: 'armTapRight' };
+  const BODY_POKES = ['giggle', 'bellyPoke'];
+  const TOUCH_REACTIONS = new Set(['peek', ...Object.values(TOUCH_POSES)]);
+  const touchZone = node => node?.closest?.('[data-touch]')?.dataset.touch;
+  function create(container, rank) {
+    const pl = {
+      fig: null, act: 'idle', prev: null, since: seconds(), mode: 'idle', until: 0, rank: rank || 1,
+      visible: () => !document.hidden && container.isConnected && container.offsetParent !== null,
+      change(act) {
+        if (act === pl.act) return;
+        const now = seconds();
+        if (act !== pl.poked) pl.poked = null;
+        pl.from = pl.shown && pl.prev && now - pl.since < (pl.blendTime || BLEND) ? pl.shown : null;
+        pl.prev = pl.act; pl.prevSince = pl.since; pl.act = act; pl.since = now;
+      },
+      idleSince: null, waiting: false, sleeping: false, plan: FIRST_PLAN,
+      noteActivity(waiting = false) {
+        pl.sleeping = false;
+        pl.idleSince = seconds();
+        pl.plan = idlePlan();
+        pl.waiting = waiting;
+        if (pl.mode === 'idle') pl.change(waiting ? 'attentive' : 'idle');
+      },
+      set(mode) {
+        if (pl.mode === 'flash' && pl.firm && seconds() < pl.until) { pl.back = mode; return; }
+        pl.mode = mode; pl.until = 0; pl.back = null;
+        pl.change(mode === 'idle' && pl.sleeping ? 'sleepy' : mode === 'thinking' ? 'ponder' : ACTS[mode] ? mode : 'idle');
+        if (MOMENTS[mode]) pl.until = seconds() + MOMENTS[mode];
+        wake();
+      },
+      work(act) {
+        if (pl.sleeping) pl.noteActivity();
+        pl.workAct = act;
+        if (pl.mode === 'flash' && pl.back === 'working' && seconds() < pl.until) return;
+        if (pl.mode !== 'working') { pl.workingSince = seconds(); pl.breathers = 0; }
+        pl.mode = 'working'; pl.until = 0; pl.back = null;
+        pl.change(act === 'thinking' ? 'ponder' : act);
+        wake();
+      },
+      flash(mode, secs, firm = false) {
+        if (pl.mode === 'flash' && pl.firm && seconds() < pl.until) return;
+        const back = pl.mode === 'flash' ? pl.back : pl.mode;
+        pl.change(mode); pl.mode = 'flash'; pl.until = seconds() + (secs || 2.5); pl.back = back; pl.firm = firm;
+        wake();
+      },
+      dress() {
+        const outfit = outfitNow();
+        if (pl.fig) pl.fig.parts.calday.textContent = (today || new Date()).getDate();
+        if (pl.fig && pl.outfit === outfit) return;
+        pl.outfit = outfit;
+        if (pl.fig) pl.fig.svg.remove();
+        pl.fig = figure(outfit);
+        pl.fig.parts.calday.textContent = (today || new Date()).getDate();
+        container.appendChild(pl.fig.svg);
+        apply(pl.fig, ACTS[pl.act](0), 0, true);
+      },
+    };
+    pl.box = () => container.getBoundingClientRect();
+    let press = null, hover = null, pokes = [], bodyPokes = 0, quietPokes = 0, quietUntil = 0, lastPeek = -Infinity;
+    const canTouch = () => pl.visible() && (pl.mode === 'idle' ||
+      (pl.mode === 'flash' && pl.back === 'idle' && (TOUCH_REACTIONS.has(pl.act) || pl.act === pl.poked)));
+    let shielded = false, shieldTimer = 0;
+    function shield() {
+      shielded = true;
+      container.toggleAttribute('data-shield', true);
+      clearTimeout(shieldTimer);
+      shieldTimer = setTimeout(() => { shielded = false; container.toggleAttribute('data-shield', false); }, 4000);
+    }
+    function reactToTouch(zone) {
+      const now = seconds();
+      shield();
+      if (!canTouch()) return;
+      pl.noteActivity(pl.waiting);
+        const reaction = zone === 'torso' ? BODY_POKES[bodyPokes++ % BODY_POKES.length] : TOUCH_POSES[zone];
+        pl.poked = reaction;
+        pl.flash(reaction, MOMENTS[reaction]);
+    }
+    function rubHead() { hover = null; }
+    function trackHoverRub(event) {
+      if (event.pointerType !== 'mouse' || event.buttons || touchZone(event.target) !== 'head'
+          || seconds() < quietUntil || !canTouch()) {
+        hover = null;
+        return;
+      }
+      const x = event.clientX, now = seconds();
+      if (!hover || now - hover.since > .9) {
+        hover = { since: now, edge: x, direction: 0 };
+        return;
+      }
+      const delta = x - hover.edge;
+      if (!hover.direction && Math.abs(delta) >= 5) {
+        hover.direction = Math.sign(delta);
+        hover.edge = x;
+      } else if (hover.direction * delta > 0) {
+        hover.edge = x;
+      } else if (hover.direction * delta <= -5) {
+        rubHead();
+      }
+    }
+    container.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || event.isPrimary === false) return;
+      hover = null;
+      const zone = touchZone(event.target) || (shielded ? 'torso' : undefined);
+      if (shielded) { event.preventDefault(); shield(); }
+      if (!canTouch() || !Object.hasOwn(TOUCH_POSES, zone)) return;
+      event.preventDefault();
+      press = { id: event.pointerId, zone, x: event.clientX, y: event.clientY };
+      container.setPointerCapture(event.pointerId);
+    });
+    container.addEventListener('pointermove', event => {
+      if (press?.id !== event.pointerId) {
+        trackHoverRub(event);
+        return;
+      }
+      if (!press.dragged && Math.hypot(event.clientX - press.x, event.clientY - press.y) < 5) return;
+      press.dragged = true;
+      if (press.zone === 'head' && touchZone(document.elementFromPoint(event.clientX, event.clientY)) === 'head') {
+        press = null;
+        rubHead();
+      }
+    });
+    container.addEventListener('pointerup', event => {
+      if (press?.id !== event.pointerId) return;
+      const { zone, dragged } = press;
+      press = null;
+      if (!dragged) reactToTouch(zone);
+    });
+    for (const type of ['pointercancel', 'lostpointercapture']) {
+      container.addEventListener(type, event => {
+        if (press?.id === event.pointerId) press = null;
+      });
+    }
+    container.addEventListener('pointerleave', () => { hover = null; });
+    container.addEventListener('pointerenter', () => {
+      const s = seconds();
+      if (pl.mode !== 'idle' || pl.sleeping || s - lastPeek < 10) return;
+      lastPeek = s;
+      pl.flash('peek', MOMENTS.peek);
+    });
+    pl.dress();
+    players.push(pl);
+    wake();
+    return pl;
+  }
+  setInterval(() => players.forEach(pl => pl.dress()), 10 * 60 * 1000);
+  window.Denada = { create };
+})();
+
+</script>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id), win = $('win'), stage = $('stage'), chat = $('chat'), scroller = $('scroller'), input = $('input');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EXTRAS = [["📝 Lists and notes", "Keep a shopping list, a to-do list or notes, and add or tick things off by asking."], ["🧮 Exact sums and conversions", "Exact sums, percentages and conversions, like cups to grams, stone to kilograms or Fahrenheit to Celsius."], ["💱 Currency conversion", "Convert between currencies using today's official exchange rates (needs internet)."], ["📅 Calendar event files", "Prepare an event you can review and import into Google, Outlook, Yahoo or Apple Calendar."], ["📄 Letters as Word documents", "Save a letter or document as a Word file in your Documents folder, ready to print or send."], ["⚛️ Quantum Lab", "Build small quantum circuits and see exactly what they do: the circuit, the probabilities and sample results, worked out on this computer (no internet)."]], ICONS = {"read": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12\"/></svg>", "copy": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3\"/></svg>", "pdf": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 2h9l5 5v15H6z\"/><path d=\"M14 2v6h6\"/><path d=\"M9 14h6M9 18h4\"/></svg>", "print": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 9V3h10v6M7 17H4v-7h16v7h-3\"/><rect x=\"7\" y=\"14\" width=\"10\" height=\"7\"/></svg>", "again": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5\"/></svg>", "pen": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4l10-10-4-4L4 16v4zM13.5 6.5l4 4\"/></svg>", "bin": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 7h14M10 11v6M14 11v6M6.5 7l1 12h9l1-12M9.5 7V4.5h5V7\"/></svg>"};
+  const HINT = 'Pick an example, or take the tour.';
+  const RECIPE = '**Leek and potato soup** would be lovely, and it takes about 35 minutes.\n\n- Soften 2 sliced leeks in butter for 10 minutes.\n- Add 3 diced potatoes and a litre of stock.\n- Simmer for 20 minutes, then blend or mash.\n\nA splash of milk makes it creamier. Would you like me to write a shopping list?';
+  const EXAMPLES = {
+    scam: { button: 'Is this a scam?', ask: 'Is this a scam?\n\nYour parcel is being held. Pay £1.99 within 24 hours at parcel-fee.example or it will be returned.',
+      steps: [['Checking it for warning signs…', 'search', 2600]], verdict: '⚠️ Be careful: warning signs found', after: ['careful', 4],
+      reply: '**This looks like a scam. Please don’t open the link or pay.**\n\n- It rushes you: “within 24 hours”.\n- It asks for a small payment, which is a way to get your card details.\n- It doesn’t say who it’s from or which parcel it means.\n\nIf you are expecting something, go to the shop’s own website and check there.' },
+    letter: { button: 'Read my letter', file: 'eye clinic letter.pdf', ask: 'What does this say? Please remember the date.',
+      steps: [['Thinking about your question…', 'research', 3000]], after: ['notes', 2.4], fact: 'Your eye test is on 9 June at 2pm',
+      reply: 'It’s from the eye clinic. Your eye test is on **9 June at 2pm**.\n\nThey ask you to bring your glasses, and not to drive home, because the drops can blur your sight for a few hours.', rare: 'bubbles' },
+    email: { button: 'Write an email', ask: 'Write an email to amy@example.org and thank her for the flowers. They’re on the kitchen table.',
+      steps: [['Thinking about your question…', 'typing', 1400], ['Writing the email…', 'mail', 2200]], after: ['mail', 2.4],
+      reply: 'Here it is. Check it, change anything you like, and press **Send** when it looks right. Nothing is sent until you do.',
+      email: ['amy@example.org', 'Thank you for the flowers', 'Dear Amy,\n\nThank you so much for the lovely flowers. They’re on the kitchen table and they brighten up the whole room.\n\nWith love,\nMargaret'] },
+    dinner: { button: 'What’s for dinner?', ask: 'Suggest something easy for dinner. I have leeks and potatoes.',
+      steps: [['Thinking about your question…', 'ponder', 2200]], after: ['nod', 1.4], reply: RECIPE, rare: 'glow' },
+    privacy: { button: 'Who sees my chats?', ask: 'Does anyone else see what I write to you?',
+      steps: [['Thinking about your question…', 'ponder', 1700]], after: ['nod', 1.4],
+      reply: 'No. I run on your own computer, and our chats are kept there.\n\nI only use the internet when a job needs it, like the weather, the news or your email. You can delete a chat whenever you like.' },
+    // The start screen's own cards
+    write: { ask: 'Help me write a friendly letter to a friend.', steps: [['Thinking about your question…', 'typing', 2200]], after: ['proud', 2.6],
+      reply: 'Here’s one to start from:\n\nDear Joan,\n\nI hope you’re keeping well. It’s been far too long since we had a proper catch-up, and I was thinking of you this morning.\n\nThe garden is quiet now, but the robin still visits every day. Do tell me all your news.\n\nWith love,\nMargaret\n\nTell me your friend’s name and your own news, and I’ll make it yours.' },
+    explain: { ask: 'Explain in simple words how a smartphone connects to the internet.', steps: [['Thinking about your question…', 'ponder', 2200]], after: ['nod', 1.4],
+      reply: 'Your phone sends and receives **radio signals**, a bit like a walkie-talkie.\n\n- **At home**, it talks to the Wi-Fi box, which is wired to the internet.\n- **Out and about**, it talks to the nearest phone mast instead.\n\nIt switches between the two by itself.' },
+    weather: { ask: 'What’s the weather going to be like today and tomorrow?', steps: [['Checking the weather…', 'weather', 2600]], after: ['nod', 1.4],
+      reply: 'In **York** today it’s cloudy, with light rain this afternoon and a high of 9°C.\n\nTomorrow looks brighter and dry, with a high of 11°C. Take an umbrella if you’re going out later.' },
+    news: { ask: 'What are the main news stories today?', steps: [['Checking trusted news sources…', 'research', 2800]], after: ['nod', 1.4],
+      reply: 'In the real app I list today’s main stories here, with a link to each one so you can read the original.\n\nThis is only a demo, so I haven’t made any up.' },
+  };
+  const OLD = [
+    ['Yesterday', 'Write a birthday message for my granddaughter', 'Happy birthday, Ellie! Seven already! I hope your day is full of cake, games and lots of laughing. All my love, Granny.'],
+    ['Previous 7 days', 'Make me a shopping list for the week', '- Bread, milk and eggs\n- Leeks, potatoes and carrots\n- Chicken\n- Apples and bananas\n- Tea bags\n\nShall I add anything else?'],
+    ['Previous 7 days', 'When should I repot my fern?', '**Spring** is best, just as it starts to grow again. Choose a pot one size bigger and water it well afterwards.'],
+    ['Previous 30 days', 'Help me write to the council about a street light', 'Dear Sir or Madam,\n\nThe street light outside 12 Mill Lane has been out for two weeks, and the path is very dark in the evenings. Please could you arrange for it to be mended?\n\nYours faithfully,\nMargaret'],
+  ];
+
+  // ---------- small helpers ----------
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const button = (cls, text) => { const b = el('button', cls, text); b.type = 'button'; return b; };
+  const say = words => { $('say').textContent = words; };
+  const down = () => { scroller.scrollTop = scroller.scrollHeight; };
+  const bold = (box, line) => line.split('**').forEach((part, i) => { if (part) box.append(i % 2 ? el('strong', '', part) : part); });
+  function lines(box, text) { text.split('\n').forEach((l, i) => { if (i) box.append(el('br')); bold(box, l); }); }
+  function draw(box, text) {
+    box.replaceChildren();
+    for (const block of text.split('\n\n')) {
+      if (block.startsWith('- ')) { const ul = el('ul'); block.split('\n').forEach(l => { const li = el('li'); bold(li, l.replace(/^- ?/, '')); ul.append(li); }); box.append(ul); }
+      else { const p = el('p'); lines(p, block); box.append(p); }
+    }
+  }
+
+  // ---------- zoom: close up on the chat, or the whole window ----------
+  let out = false;
+  function place(now) {
+    const w = stage.clientWidth, h = stage.clientHeight, side = Math.round(16.5 * parseFloat(getComputedStyle(document.documentElement).fontSize));
+    if (now) stage.classList.add('measuring');
+    win.style.width = w + side + 'px';
+    const gap = w < 500 ? 8 : 18, k = (w - gap * 2) / (w + side), tall = Math.min((h - gap * 2) / k, (w + side) * 1.25);   // the whole window is a little taller, to fill the space
+    win.style.height = (out ? tall : h) + 'px';
+    win.style.transform = out ? `translate(${(w - k * (w + side)) / 2}px,${(h - k * tall) / 2}px) scale(${k})` : `translate(${-side}px,0) scale(1)`;
+    stage.classList.toggle('out', out);
+    $('sidebar').inert = !out;
+    $('zoom').textContent = out ? 'Zoom in on the chat' : 'See the whole app';
+    if (now) requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('measuring')));
+  }
+  const zoom = on => { if (on !== out) unmark(); out = on; if (!on) closeDialogs(); place(); };
+  new ResizeObserver(() => { place(true); light(); }).observe(stage);
+  win.addEventListener('transitionend', e => { if (e.target === win) light(); });
+
+  // ---------- Denada ----------
+  const hero = Denada.create($('welcome-mascot'), 1), helper = Denada.create($('dock-mascot'), 1);
+  document.querySelectorAll('.mascot-dialog').forEach(box => { Denada.create(box, 2).set(box.dataset.mood === 'notes' ? 'notes' : 'attentive'); });
+  hero.set('hello');
+
+  // ---------- chats ----------
+  let chats = OLD.map(([group, ask, reply], i) => { const box = el('div'); box.append(asked({ ask }), answered({ reply }).row); return { id: 'old' + i, group, title: ask, nodes: [...box.children] }; });
+  let current = null, facts = ['Your granddaughter is called Ellie'];
+  const titleOf = ex => { const t = ((ex.file ? '📎 ' + ex.file + ': ' : '') + ex.ask).replace(/\s+/g, ' '); return t.length <= 48 ? t : t.slice(0, 46).trimEnd() + '…'; };
+  function list() {
+    const nav = $('chat-list'); nav.replaceChildren(); let last = null;
+    for (const c of chats) {
+      if (c.group !== last) nav.append(el('div', 'group-label', last = c.group));
+      const row = el('div', 'chat-item' + (c === current ? ' active' : '')), open = button('open', c.title), pen = button('remove'), bin = button('remove');
+      open.title = c.title; open.onclick = () => { stop(); show(c); if (!own) say('Every chat is kept, so you can open it again and carry on.'); };
+      pen.innerHTML = ICONS.pen; pen.title = 'Rename this conversation'; pen.setAttribute('aria-label', 'Rename "' + c.title + '"');
+      bin.innerHTML = ICONS.bin; bin.title = 'Remove this conversation'; bin.setAttribute('aria-label', 'Remove "' + c.title + '"');
+      bin.onclick = () => { stop(); chats = chats.filter(x => x !== c); if (c === current) show(null); else list(); say('Chat removed. In the real app you can undo that.'); };
+      row.append(open, pen, bin); nav.append(row);
+    }
+    $('no-chats').hidden = chats.length > 0;
+  }
+  function show(c) {
+    current = c; closeDialogs(); chat.replaceChildren(...(c ? c.nodes : [])); win.classList.toggle('empty', !c);
+    if (c) { helper.set('idle'); scroller.scrollTop = 0; } else hero.set('hello');
+    list();
+  }
+  function add(node) { current.nodes.push(node); chat.append(node); down(); }
+  function asked(ex) {
+    const row = el('div', 'msg user'), text = el('div', 'text');
+    if (ex.file) text.append(el('div', 'doc-chip', '📎 ' + ex.file));
+    const words = el('div'); draw(words, ex.ask); text.append(words); row.append(text); return row;
+  }
+  function answered(ex) {   // the finished answer; play() fills the same pieces bit by bit
+    const row = el('div', 'msg assistant'), body = el('div', 'assistant-body'), text = el('div', 'text');
+    row.append(el('div', 'logo'), body); body.append(text);
+    if (ex.reply) { draw(text, ex.reply); body.append(actions()); }
+    return { row, body, text };
+  }
+  function actions() {
+    const bar = el('div', 'answer-actions');
+    for (const [icon, words] of [['read', 'Read aloud'], ['copy', 'Copy'], ['print', 'Print'], ['pdf', 'Save as PDF'], ['again', 'Try again']]) {
+      const b = button('answer-action'); b.innerHTML = ICONS[icon]; b.append(el('span', '', words)); bar.append(b);
+    }
+    bar.append(button('answer-action text-only', 'Simpler, please')); return bar;
+  }
+  function emailCard(ex) {
+    const card = el('div', 'offer-card email-draft'); card.append(el('strong', '', '✉️ Check this email, then press Send'));
+    ['To', 'Subject', 'Message'].forEach((name, i) => {
+      const row = el('label', 'draft-row'), box = el(i === 2 ? 'textarea' : 'input'); box.value = ex.email[i]; if (i === 2) box.rows = 8;
+      row.append(el('span', '', name), box); card.append(row); });
+    const note = el('p', 'draft-note', 'It will be sent from margaret@example.com. You can change anything above first.');
+    const row = el('div', 'draft-buttons'), send = button('primary-button', 'Send'), no = button('secondary-button', 'Don\'t send');
+    const done = words => { card.querySelectorAll('input,textarea').forEach(b => { b.disabled = true; }); row.remove(); note.textContent = words; };
+    send.onclick = () => { send.disabled = no.disabled = true; send.textContent = 'Sending…';
+      setTimeout(() => { done('✅ Sent to ' + card.querySelector('input').value + '. (Only a demo: nothing was really sent.)'); card.classList.add('sent'); helper.flash('thumbsup', 3); down(); }, 900); };
+    no.onclick = () => done('Not sent.');
+    row.append(send, button('secondary-button', '📎 Attach a file'), no); card.append(note, row); return card;
+  }
+  function memoryChip(fact) {
+    const chip = el('div', 'memory-chip'), undo = button('', 'Undo'); chip.append(el('span', '', '🧠 I\'ll remember: ' + fact), undo);
+    undo.onclick = () => { facts = facts.filter(f => f !== fact); chip.remove(); }; return chip;
+  }
+
+  // ---------- a pointer that clicks things, so nobody has to ----------
+  async function click(target, mine) {
+    const hand = $('hand'), put = (x, y) => { hand.style.transform = `translate(${x}px,${y}px)`; };
+    if (!hand.classList.contains('on')) { put(stage.clientWidth * .55, stage.clientHeight * .55); hand.getBoundingClientRect(); hand.classList.add('on'); await wait(350, mine); }
+    const b = target.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    put(b.left - s.left + Math.min(b.width / 2, 70), b.top - s.top + b.height / 2); await wait(1050, mine);
+    hand.classList.add('press'); await wait(260, mine); own = true; try { target.click(); } finally { own = false; } hand.classList.remove('press'); await wait(200, mine);
+  }
+  const letGo = () => $('hand').classList.remove('on', 'press');
+
+  // ---------- playing an example ----------
+  let run = 0;
+  let paused = false, hurry = false;
+  const nap = ms => new Promise(ok => setTimeout(ok, ms));
+  async function wait(ms, mine) {
+    let left = ms, then = performance.now();
+    do {
+      await nap(Math.min(left, hurry && !paused ? 0 : 60)); if (mine !== run) throw 'stopped';
+      const now = performance.now(); if (!paused) left -= now - then; then = now;
+    } while (paused || (left > 0 && !hurry));
+  }
+  // ---------- the light and the card ----------
+  let lit = null;
+  function unmark() { lit = null; $('light').classList.remove('on', 'clear'); $('card').classList.remove('on'); }
+  function light() {
+    const t = lit && (typeof lit === 'string' ? win.querySelector(lit) : lit); if (!t) return;
+    const s = stage.getBoundingClientRect(), box = t.getBoundingClientRect(), W = stage.clientWidth, H = stage.clientHeight, holder = t.closest('.dialog, main')?.getBoundingClientRect() || s;
+    const l = Math.max(box.left, s.left, holder.left) - s.left - 5, r = Math.min(box.right, s.right, holder.right) - s.left + 5, a = Math.max(box.top, s.top, holder.top) - s.top - 5, b = Math.min(box.bottom, s.bottom, holder.bottom) - s.top + 5;
+    const L = Math.max(l, 3), T = Math.max(a, 3), R = Math.min(r, W - 3), B = Math.min(b, H - 3);
+    Object.assign($('light').style, { left: L + 'px', top: T + 'px', width: R - L + 'px', height: B - T + 'px' });
+    const card = $('card'), w = card.offsetWidth, h = card.offsetHeight, gap = 14, within = (v, size, all) => Math.max(10, Math.min(v, all - size - 10));
+    let x, y;
+    if (R + gap + w < W - 6) { x = R + gap; y = within((T + B - h) / 2, h, H); }
+    else if (L - gap - w > 6) { x = L - gap - w; y = within((T + B - h) / 2, h, H); }
+    else { x = within((L + R - w) / 2, w, W); y = B + gap + h < H - 6 ? B + gap : T - gap - h > 6 ? T - gap - h : (T + B) / 2 > H / 2 ? 10 : H - h - 10; }
+    card.style.left = x + 'px'; card.style.top = y + 'px';
+  }
+  function reveal(t) {   // bring it into view inside its own list or window, never moving the page
+    const box = t.closest('.dialog, main'); if (!box) return;
+    const a = t.getBoundingClientRect(), b = box.getBoundingClientRect(), k = b.height / box.offsetHeight || 1;
+    if (a.top < b.top + 10 || a.bottom > b.bottom - 70 * k) box.scrollTop += (a.top + a.height / 2 - b.top - b.height * .45) / k;
+  }
+  async function explain(step, count, mine) {
+    const t = typeof step.at === 'string' ? win.querySelector(step.at) : step.at(); if (!t) return;
+    reveal(t); $('card-count').textContent = count; $('card-title').textContent = step.title; $('card-text').textContent = step.text;
+    lit = t; light(); $('light').classList.add('on'); $('card').classList.add('on'); hurry = false;
+    await wait(Math.max(5000, (step.title + ' ' + step.text).split(/\s+/).length * 400 + 2400), mine);
+    if (step.then && !(hurry && step.extra)) await step.then(mine);   // after Next this still happens, just quickly
+    if (!step.stay) unmark();
+  }
+  let own = false;   // true while the pretend pointer is clicking
+  function stop() {   // anything half-played is tidied away
+    if (own) return;
+    run++; letGo(); unmark(); paused = hurry = false; steer(false); input.value = ''; $('attachment').hidden = true; $('send').disabled = true;
+    const half = chats.find(c => c.playing); if (half) { chats = chats.filter(c => c !== half); if (current === half) show(null); else list(); }
+  }
+  async function play(key, mine) {
+    const ex = EXAMPLES[key]; zoom(false); show(null); hero.set('attentive');
+    if (ex.file) { $('attachment-name').textContent = ex.file; $('attachment').hidden = false; }
+    const first = ex.ask;
+    if (still) input.value = first; else for (let n = 0; n < first.length;) { n = Math.min(first.length, n + (first.length > 70 ? 3 : 2)); input.value = first.slice(0, n).replace(/\n+/g, ' '); await wait(28, mine); }
+    $('send').disabled = false; await wait(500, mine);
+    input.value = ''; $('send').disabled = true; $('attachment').hidden = true;
+    chats = chats.filter(c => c.id !== key);
+    current = { id: key, group: 'Today', title: titleOf(ex), nodes: [], playing: true }; chats.unshift(current);
+    chat.replaceChildren(); win.classList.remove('empty'); list();
+    const me = current, { row, body, text } = answered({}); add(asked(ex)); add(row);
+    const line = el('div', 'status-line'), words = el('span'), clock = el('span', 'status-elapsed', '0:00'); line.append(words, clock); text.before(line);
+    const began = performance.now(), tick = setInterval(() => { clock.textContent = '0:' + String(Math.floor((performance.now() - began) / 1000)).padStart(2, '0'); }, 250);
+    try {
+      for (const [status, move, ms] of ex.steps) { words.textContent = status; helper.work(move); down(); await wait(ms, mine); }
+      if (ex.verdict) { text.before(el('div', 'verdict warn', ex.verdict)); helper.flash(...ex.after); }
+      words.textContent = 'Writing your answer…';
+      if (!still) for (let n = 0; n < ex.reply.length;) {
+        n = Math.min(ex.reply.length, n + 3); const part = ex.reply.slice(0, n);
+        draw(text, part.split('**').length % 2 ? part : part + '**'); down(); await wait(20, mine);
+      }
+      draw(text, ex.reply);
+    } finally { clearInterval(tick); line.remove(); }
+    if (ex.fact) { if (!facts.includes(ex.fact)) facts.push(ex.fact); body.append(memoryChip(ex.fact)); }
+    if (ex.email) body.append(emailCard(ex));
+    body.append(actions()); delete me.playing; down(); helper.set('idle'); helper.flash(...ex.after);
+    await wait(ex.after[1] * 1000 + 900, mine);
+    if (ex.email) {   // time to read it, then Send is pressed, unless the visitor is busy in the card
+      const card = body.querySelector('.email-draft'), send = card.querySelector('.primary-button');
+      await wait(1200, mine);
+      if (send?.isConnected && !send.disabled && !card.contains(document.activeElement)) {
+        reveal(send); say('Margaret checks it, then presses Send.'); await click(send, mine); letGo(); say('Sent. Nothing goes until you press Send yourself.');
+      }
+      await wait(4600, mine);
+    }
+    if (ex.rare) { helper.flash(ex.rare, 7); await wait(6400, mine); }
+  }
+  async function begin(job, going) {
+    stop(); const mine = run; stage.classList.add('going'); closeDialogs();
+    if (going && matchMedia('(max-width:900px)').matches) stage.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    try { await job(mine); } catch (why) { if (why !== 'stopped') throw why; }
+  }
+  const example = key => begin(async mine => { say('An example chat.'); await play(key, mine); say('Pick another, or see the whole app.'); }, true);
+  const press = id => mine => click($(id), mine);
+  // The parts you see once the view pulls back
+  const LOOK = [
+    { at: () => win, before: async mine => { say('The whole app'); closeDialogs(); zoom(true); await wait(1300, mine); }, title: 'This is the whole app', text: 'You’ve seen the chat close up. Here’s everything around it.' },
+    { at: '#chat-list', title: 'Your saved chats', text: 'Every chat is kept here, sorted by day. They’re still here after you close the app.', then: async mine => { unmark(); await click([...document.querySelectorAll('.chat-item .open')].at(-1), mine); letGo(); await wait(500, mine); } },
+    { at: '.main-column', title: 'Pick up where you left off', text: 'This chat is from a few weeks ago. Open any old chat to read it again, or add to it.' },
+    { at: '#new-chat', title: 'Starting something new', text: 'Press New chat whenever you change the subject. Your other chats stay safe.' },
+    { at: '#memory .dialog', before: press('open-memory'), title: 'What she knows about you', text: 'Tell her something once and she can remember it, like family names or a date from a letter. It’s all listed here, and you can remove anything.', then: async mine => { unmark(); await click($('memory-close'), mine); } },
+    { at: '#settings .dialog', before: press('open-settings'), title: 'Settings', text: 'This is where you make her your own. Here’s what you can change.' },
+    { at: () => $('settings').querySelectorAll('.choice-group')[0], extra: true, title: 'Colours', text: 'Choose the look you like best. Watch it change.', then: async mine => {
+      $('card').classList.remove('on'); $('light').classList.add('clear');
+      for (const t of ['light', 'dark', 'denada']) { await click($('settings').querySelector(`[name=theme][value=${t}]`), mine); await wait(1300, mine); } letGo(); } },
+    { at: () => $('settings').querySelectorAll('.choice-group')[1], title: 'Text size', text: 'Three sizes, so the words are always comfortable to read.' },
+    { at: () => $('settings').querySelectorAll('.choice-group')[2], title: 'Quick, or more thoughtful', text: 'Quick answers suit everyday questions. “Think it through” takes longer, and is good for tricky letters and plans.' },
+    { at: '#extras-list', title: 'Extra abilities', text: 'Shopping lists, exact sums, currency, calendar events and letters saved as Word documents. Switch on the ones you’d use.' },
+    { at: () => $('settings').querySelectorAll('.email-box')[0], title: 'Your email', text: 'Connect it if you like, and she can read messages with you and help you reply.' },
+    { at: () => $('settings').querySelectorAll('.email-box')[1], title: 'Your calendar', text: 'She can check your Outlook calendar too, so you can ask what’s coming up.' },
+    { at: () => $('help-report').closest('.help-box'), title: 'If something isn’t working', text: 'She can make a small report to send to whoever helps you. None of your chats go in it.', then: async mine => { unmark(); await click($('settings-close'), mine); letGo(); } },
+  ];
+  const TOUR = [
+    { at: '#welcome-mascot', before: async () => { zoom(false); show(null); say('Say hello'); }, title: 'This is Denada', text: 'She lives on your computer. You type to her the way you’d text a friend, and she types back.' },
+    { at: '#composer', title: 'This is where you type', text: 'Ask in your own words, then press the arrow. There are no special commands to learn.' },
+    { play: 'scam', say: 'A strange message has arrived. Let’s ask her about it.' },
+    { at: '.verdict', title: 'She spots the warning signs', text: 'She says what looks wrong, and what’s safe to do next.' },
+    { at: '#attach', title: 'The paperclip', text: 'Use this to give her a letter, a document or a photo. Let’s try it with a letter.' },
+    { play: 'letter', say: 'Here’s a letter from the eye clinic.' },
+    { at: '.memory-chip', title: 'She’ll remember the date', text: 'You asked her to, so she saved it. If you change your mind, press Undo.' },
+    { at: '.answer-actions', title: 'Under every answer', text: 'Have it read aloud, copy it, print it or save it. “Simpler, please” gives you a shorter, plainer version.' },
+    ...LOOK,
+    { play: 'email', say: 'Last one. Let’s ask her to write an email.', before: async mine => { zoom(false); await wait(1200, mine); } },
+    { at: '.note', title: 'Good to know', text: 'Like any AI, she can make mistakes. Check anything important, like health or money, with someone you trust.' },
+  ];
+  function steer(on) { $('steer').hidden = !on; $('zoom').hidden = on; $('pause').textContent = 'Pause'; }
+  async function walk(steps, mine) {
+    steer(true); const total = steps.filter(x => x.title).length; let n = 0;
+    for (const step of steps) {
+      hurry = false; unmark(); if (step.before) await step.before(mine);
+      if (step.play) { say(step.say); await play(step.play, mine); }
+      else await explain(step, `${++n} of ${total}`, mine);
+    }
+    hurry = false; letGo(); steer(false);
+  }
+  const tour = () => begin(async mine => {
+    theme('denada'); await walk(TOUR, mine); helper.flash('glow', 7);
+    say('That’s the end of the tour. Now pick an example and try one yourself.');
+  }, true);
+  const look = () => begin(async mine => { const was = win.dataset.theme; await walk(LOOK, mine); theme(was); say('Have a look around. Click anything you’re curious about.'); });
+  $('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? 'Carry on' : 'Pause'; };
+  $('next').onclick = () => { paused = false; $('pause').textContent = 'Pause'; hurry = true; };
+  $('end').onclick = () => { stop(); closeDialogs(); say('Tour ended. Pick an example, or have a look around.'); };
+  // Clicking something in the app takes over from the tour
+  win.addEventListener('pointerdown', e => { if (!$('steer').hidden && e.target.closest('button,input,textarea,label')) { stop(); say('Over to you. Click anything you’re curious about.'); } }, true);
+
+  // ---------- the app's own buttons ----------
+  const THEMES = { auto: ['◐', 'Automatic'], light: ['☀', 'Light'], dark: ['☾', 'Dark'], denada: ['●', 'Denada'] }, SIZES = { normal: 'Normal', large: 'Large', larger: 'Larger' };
+  const root = document.documentElement, next = (all, now) => { const k = Object.keys(all); return k[(k.indexOf(now) + 1) % k.length]; };
+  function theme(t) { win.dataset.theme = t; [$('theme-icon').textContent, $('theme-label').textContent] = THEMES[t]; settings(); }
+  function size(s) { root.dataset.text = s; $('text-size-label').textContent = SIZES[s]; settings(); place(true); }
+  function style(s) { $('style-label').textContent = s === 'quick' ? '⚡ Quick answers' : '💭 Think it through'; $('style-menu').dataset.now = s; document.querySelectorAll('.menu-item').forEach(m => m.classList.toggle('chosen', m.dataset.style === s)); settings(); }
+  function settings() { for (const [name, value] of [['theme', win.dataset.theme], ['text_size', root.dataset.text], ['answer_style', $('style-menu').dataset.now]])
+    document.querySelectorAll(`#settings input[name=${name}]`).forEach(r => { r.checked = r.value === value; }); }
+  function closeDialogs() { document.querySelectorAll('.win .dialog-backdrop').forEach(d => { d.hidden = true; }); }
+  function dialog(id) { closeDialogs(); if (!out) zoom(true); $(id).hidden = false; }
+  function memory() {
+    $('profile-name').value = 'Margaret'; $('profile-town').value = 'York'; $('fact-list').replaceChildren(...facts.map(f => {
+      const li = el('li'), b = button('', 'Remove'); b.onclick = () => { facts = facts.filter(x => x !== f); memory(); }; li.append(el('span', '', f), b); return li; }));
+    $('no-facts').hidden = facts.length > 0; dialog('memory');
+  }
+  for (const [title, words] of EXTRAS) { const row = el('label', 'extra-row'), box = el('input'), text = el('span'); box.type = 'checkbox'; text.append(el('strong', '', title), el('br'), el('small', '', words)); row.append(box, text); $('extras-list').append(row); }
+  const on = (id, fn) => { $(id).onclick = fn; };
+  on('new-chat', () => { stop(); show(null); say('A new chat. ' + HINT); });
+  const both = () => { if (out) { stop(); zoom(false); say(HINT); } else look(); };
+  on('toggle-sidebar', both); on('zoom', both);
+  on('theme', () => theme(next(THEMES, win.dataset.theme))); on('text-size', () => size(next(SIZES, root.dataset.text)));
+  on('style-button', () => { $('style-menu').hidden = !$('style-menu').hidden; });
+  document.querySelectorAll('.menu-item').forEach(m => { m.onclick = () => { style(m.dataset.style); $('style-menu').hidden = true; }; });
+  on('open-settings', () => { stop(); settings(); dialog('settings'); }); on('open-memory', () => { stop(); memory(); }); on('settings-memory', memory); on('open-about', () => { stop(); dialog('about'); });
+  for (const id of ['settings-close', 'memory-close', 'about-close']) on(id, closeDialogs);
+  on('about-tour', tour); on('tour', tour);
+  document.querySelectorAll('#settings input[type=radio]').forEach(r => { r.onchange = () => ({ theme, text_size: size, answer_style: style })[r.name](r.value); });
+  $('add-fact').onsubmit = e => { e.preventDefault(); const f = $('new-fact').value.trim(); if (f) { facts.push(f); $('new-fact').value = ''; memory(); } };
+  $('composer').onsubmit = e => e.preventDefault();
+  $('send').disabled = true; input.readOnly = true; input.onclick = () => say('Typing is switched off in the demo. Pick an example below.');
+  const CARDS = ['write', 'dinner', 'explain', 'weather', 'news', 'scam'];
+  document.querySelectorAll('.chip').forEach((c, i) => { c.onclick = () => example(CARDS[i]); });
+  for (const [key, ex] of Object.entries(EXAMPLES)) if (ex.button) { const b = button('', ex.button); b.onclick = () => example(key); $('pick').append(b); }
+  // Anything the demo doesn't do says so, instead of doing nothing.
+  win.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.onclick && b.type !== 'submit') say(`“${(b.innerText || b.title).trim()}” works in the real app, but not in this demo.`); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { closeDialogs(); $('style-menu').hidden = true; } });
+  document.addEventListener('click', e => { if (!e.target.closest('.style-picker')) $('style-menu').hidden = true; });
+  theme('denada'); size(matchMedia('(max-width:900px)').matches ? 'normal' : 'large'); style('quick'); list(); place(true);
+})();
+</script>
+</body>
+</html>
