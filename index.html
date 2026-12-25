@@ -310,6 +310,13 @@ body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-heig
 .about.on { opacity:1; visibility:visible; } .about b { display:block; font-size:19px; line-height:1.3; margin-bottom:3px; } .about small { float:right; font-size:14px; color:#6b635c; margin:2px 0 0 10px; }
 .steer { display:flex; gap:8px; flex:none; } .steer button { border:1px solid #dcb795; border-radius:12px; background:#fff; padding:9px 14px; font-size:15.5px; font-weight:600; cursor:pointer; color:#141414; }
 .steer button:hover { background:#ffe6d1; } .steer .next { background:#c2410c; border-color:#c2410c; color:#fff; } .steer .next:hover { background:#9f340a; }
+/* When the tour is over: two big choices, so nobody is left wondering */
+.over { position:absolute; inset:0; z-index:30; display:grid; place-items:center; background:#0009; padding:16px; } .over[hidden] { display:none; }
+.over div { background:#fff; color:#141414; border-radius:20px; padding:24px 26px; width:min(380px,100%); text-align:center; font-size:18px; line-height:1.45; box-shadow:0 14px 44px #0007; } .over b { display:block; font-size:25px; margin-bottom:4px; }
+.over button { display:block; width:100%; margin-top:12px; border-radius:13px; padding:13px; font-size:18px; font-weight:600; cursor:pointer; border:1px solid #dcb795; background:#fff; color:#141414; }
+.over button:first-of-type { background:#c2410c; border-color:#c2410c; color:#fff; margin-top:18px; }
+.top .replay { border:0; border-radius:12px; padding:9px 14px; font-size:15.5px; font-weight:600; background:#c2410c; color:#fff; cursor:pointer; flex:none; } .top .replay[hidden] { display:none; }
+.steer .waiting { background:#c2410c; border-color:#c2410c; color:#fff; box-shadow:0 0 0 4px #f9731655; } .steer .waiting:hover { background:#9f340a; }
 /* The pretend visitor's pointer */
 .hand { position:absolute; z-index:30; left:0; top:0; width:34px; height:34px; opacity:0; pointer-events:none; transition:transform .9s cubic-bezier(.4,0,.2,1), opacity .25s; filter:drop-shadow(0 2px 3px #0006); }
 .hand.on { opacity:1; } .hand svg { display:block; width:34px; height:34px; transition:scale .12s; transform-origin:6px 4px; } .hand.press svg { scale:.78; }
@@ -325,7 +332,7 @@ body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-heig
   .page { grid-template-columns:minmax(0,1fr); min-height:0; padding-top:18px; align-items:start; }
   .intro ul { display:none; } .intro p { margin-bottom:10px; } .intro h1 { margin-bottom:6px; }
   .stage { height:calc(100dvh - 330px); min-height:430px; }
-  .stage.going { height:calc(100dvh - 196px); }
+  .stage { height:calc(100svh - 330px); } .stage.going { height:calc(100dvh - 196px); height:calc(100svh - 196px); }
   .top { flex-wrap:wrap; gap:8px; } .say { flex:1 1 170px; } .about { font-size:16px; }
   .pick { flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; margin:0 -12px; padding:3px 12px; scrollbar-width:none; } .pick button { flex:none; }
 }
@@ -568,10 +575,12 @@ body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-heig
   </div>
 
 
-    </div><div class="light" id="light"></div><div class="about" id="card" role="status"><small id="card-count"></small><b id="card-title"></b><span id="card-text"></span></div><div class="hand" id="hand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2.5v16.2l4.3-4 2.8 6.6 3-1.3-2.8-6.4h6z" fill="#fff" stroke="#141414" stroke-width="1.6" stroke-linejoin="round"/></svg></div></div>
+    </div><div class="light" id="light"></div><div class="about" id="card" role="status"><small id="card-count"></small><b id="card-title"></b><span id="card-text"></span></div><div class="hand" id="hand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2.5v16.2l4.3-4 2.8 6.6 3-1.3-2.8-6.4h6z" fill="#fff" stroke="#141414" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+      <div class="over" id="over" hidden><div role="status"><b>That’s the tour!</b>Now it’s your turn, if you like.<button type="button" id="over-try">Try an example</button><button type="button" id="over-again">Watch it again</button></div></div></div>
     <div class="strip">
       <div class="top"><p class="say" id="say" aria-live="polite">Pick an example, or take the tour.</p>
         <div class="steer" id="steer" hidden><button type="button" id="end">End tour</button><button type="button" id="pause">Pause</button><button type="button" class="next" id="next">Next</button></div>
+        <button type="button" class="replay" id="replay">▶ Play the tour</button>
         <button type="button" class="zoom" id="zoom">See the whole app</button></div>
       <div class="pick" id="pick"></div>
       <p class="small-print">Demo. The chats are examples written in advance. The real Denada can make mistakes.</p>
@@ -1325,8 +1334,8 @@ body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-heig
     let left = ms, then = performance.now();
     do {
       await nap(Math.min(left, hurry && !paused ? 0 : 60)); if (mine !== run) throw 'stopped';
-      const now = performance.now(); if (!paused) left -= now - then; then = now;
-    } while (paused || (left > 0 && !hurry));
+      const now = performance.now(); if (!paused && !document.hidden) left -= Math.min(now - then, 250); then = now;
+    } while (paused || document.hidden || (left > 0 && !hurry));
   }
   // ---------- the light and the card ----------
   let lit = null;
@@ -1360,7 +1369,7 @@ body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-heig
   let own = false;   // true while the pretend pointer is clicking
   function stop() {   // anything half-played is tidied away
     if (own) return;
-    run++; letGo(); unmark(); paused = hurry = false; steer(false); input.value = ''; $('attachment').hidden = true; $('send').disabled = true;
+    run++; letGo(); unmark(); hurry = false; hold(false); steer(false); $('over').hidden = true; input.value = ''; $('attachment').hidden = true; $('send').disabled = true;
     const half = chats.find(c => c.playing); if (half) { chats = chats.filter(c => c !== half); if (current === half) show(null); else list(); }
   }
   async function play(key, mine) {
@@ -1438,7 +1447,8 @@ body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-heig
     { play: 'email', say: 'Last one. Let’s ask her to write an email.', before: async mine => { zoom(false); await wait(1200, mine); } },
     { at: '.note', title: 'Good to know', text: 'Like any AI, she can make mistakes. Check anything important, like health or money, with someone you trust.' },
   ];
-  function steer(on) { $('steer').hidden = !on; $('zoom').hidden = on; $('pause').textContent = 'Pause'; }
+  function steer(on) { $('steer').hidden = !on; $('zoom').hidden = $('replay').hidden = on; }
+  function hold(on) { paused = on; $('pause').textContent = on ? '▶ Carry on' : 'Pause'; $('pause').classList.toggle('waiting', on); }
   async function walk(steps, mine) {
     steer(true); const total = steps.filter(x => x.title).length; let n = 0;
     for (const step of steps) {
@@ -1451,13 +1461,34 @@ body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-heig
   const tour = () => begin(async mine => {
     theme('denada'); await walk(TOUR, mine); helper.flash('glow', 7);
     say('That’s the end of the tour. Now pick an example and try one yourself.');
+    await wait(2600, mine); $('over').hidden = false;
   }, true);
   const look = () => begin(async mine => { const was = win.dataset.theme; await walk(LOOK, mine); theme(was); say('Have a look around. Click anything you’re curious about.'); });
-  $('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? 'Carry on' : 'Pause'; };
-  $('next').onclick = () => { paused = false; $('pause').textContent = 'Pause'; hurry = true; };
+  $('pause').onclick = () => hold(!paused);
+  $('next').onclick = () => { hold(false); hurry = true; };
   $('end').onclick = () => { stop(); closeDialogs(); say('Tour ended. Pick an example, or have a look around.'); };
-  // Clicking something in the app takes over from the tour
-  win.addEventListener('pointerdown', e => { if (!$('steer').hidden && e.target.closest('button,input,textarea,label')) { stop(); say('Over to you. Click anything you’re curious about.'); } }, true);
+  $('over-again').onclick = $('replay').onclick = tour; $('over-try').onclick = () => { $('over').hidden = true; say('Pick any of these examples to see what she does.'); };
+  // A tap or a scroll inside the app never stops the tour. Only End tour does, or picking an example.
+  const touring = () => !$('steer').hidden, words = $('say'); let hint = 0;
+  win.addEventListener('mousedown', e => { if (touring() && e.target.closest('button,input,textarea,label')) e.preventDefault(); }, true);
+  win.addEventListener('click', e => {
+    if (own || !touring()) return;
+    e.preventDefault(); e.stopPropagation(); if (hint) return;
+    const was = words.textContent, tip = 'The tour is still playing. Press Next to move on, or End tour to explore.';
+    say(tip); hint = setTimeout(() => { hint = 0; if (words.textContent === tip) say(was); }, 4500);
+  }, true);
+  win.addEventListener('scroll', light, true);   // the light stays on its part while the app scrolls
+  // Coming back to a page that was already open: carry on, rather than sit there
+  const auto = new URLSearchParams(location.search).has('play'); let left = 0;
+  function away() { if (!left) left = Date.now(); }
+  function back() {
+    if (document.hidden || !left) return;
+    const gone = Date.now() - left; left = 0;
+    if (touring()) hold(false);
+    else if (auto && !chats.some(c => c.playing) && (!$('over').hidden || gone > 30000)) tour();
+  }
+  document.addEventListener('visibilitychange', () => document.hidden ? away() : back());
+  addEventListener('pagehide', away); addEventListener('pageshow', back);
 
   // ---------- the app's own buttons ----------
   const THEMES = { auto: ['◐', 'Automatic'], light: ['☀', 'Light'], dark: ['☾', 'Dark'], denada: ['●', 'Denada'] }, SIZES = { normal: 'Normal', large: 'Large', larger: 'Larger' };
@@ -1497,6 +1528,11 @@ body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-heig
   addEventListener('keydown', e => { if (e.key === 'Escape') { closeDialogs(); $('style-menu').hidden = true; } });
   document.addEventListener('click', e => { if (!e.target.closest('.style-picker')) $('style-menu').hidden = true; });
   theme('denada'); size(matchMedia('(max-width:900px)').matches ? 'normal' : 'large'); style('quick'); list(); place(true);
+  // A link ending in ?play starts the tour by itself, once the page is on screen and unless the visitor has already started something.
+  if (auto) {
+    const first = run, go = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', go); setTimeout(() => { if (run === first) tour(); }, 1500); } };
+    document.addEventListener('visibilitychange', go); go();
+  }
 })();
 </script>
 </body>
