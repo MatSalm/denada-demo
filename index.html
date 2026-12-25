@@ -303,7 +303,7 @@ body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-heig
 .win .dialog-backdrop { position:absolute; } .win .dialog.wide { max-height:92%; } .win .toast { position:absolute; }
 .win textarea[readonly] { cursor:default; }
 /* The tour: a light on one part, and a card that says what it is */
-.light { position:absolute; z-index:20; border-radius:14px; pointer-events:none; opacity:0; border:3px solid #f97316; box-shadow:0 0 0 3000px #0009; transition:opacity .3s; }
+.light { position:absolute; z-index:20; border-radius:14px; pointer-events:none; opacity:0; border:3px solid #f97316; box-shadow:0 0 0 3000px #0007; transition:opacity .3s; }
 .light.on { opacity:1; } .light.clear { box-shadow:none; }
 .about { position:absolute; z-index:25; left:0; top:0; width:min(350px,calc(100% - 20px)); padding:14px 17px 15px; border-radius:16px; background:#fff; color:#141414; border:2px solid #f97316;
   box-shadow:0 10px 34px #0006; opacity:0; visibility:hidden; transition:opacity .3s; font-size:17px; line-height:1.45; }
@@ -332,10 +332,24 @@ body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-heig
   .page { grid-template-columns:minmax(0,1fr); min-height:0; padding-top:18px; align-items:start; }
   .intro ul { display:none; } .intro p { margin-bottom:10px; } .intro h1 { margin-bottom:6px; }
   .stage { height:calc(100dvh - 330px); min-height:430px; }
-  .stage { height:calc(100svh - 330px); } .stage.going { height:calc(100dvh - 196px); height:calc(100svh - 196px); }
+  .stage { height:calc(100svh - 330px); }
+  /* While something plays, the app and its buttons fill the screen exactly. With nothing to scroll, the top row can't slide away. */
+  .going .page { display:flex; flex-direction:column; align-items:stretch; min-height:max(520px,100vh); min-height:max(520px,100svh); padding-top:10px; padding-bottom:6px; box-sizing:border-box; }
+  .going .page > section { flex:1; display:flex; flex-direction:column; min-height:0; }
+  .going .page > .intro { display:none; }
+  .going .stage { flex:1 1 0; height:auto; min-height:300px; max-height:none; } .going .strip { flex:none; }
+  .say { flex:1 0 100% !important; min-height:3em; line-height:1.5; margin:0; }
   .top { flex-wrap:wrap; gap:8px; } .say { flex:1 1 170px; } .about { font-size:16px; }
   .pick { flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; margin:0 -12px; padding:3px 12px; scrollbar-width:none; } .pick button { flex:none; }
 }
+@media (max-width:560px) {   /* on a phone, the words sit under the icons instead of being hidden */
+  .win .bar { padding-left:8px; padding-right:8px; gap:2px; } .win .bar .controls { gap:2px; }
+  .win .bar .ghost:not(.picker) { display:grid; justify-items:center; align-items:center; gap:0 2px; }
+  .win .bar .ghost { padding:5px 7px; font-size:12.5px; line-height:1.35; white-space:nowrap; }
+  .win .bar .ghost span { display:inline; } .win .bar .ghost svg { width:20px; height:20px; } .win #theme-icon { font-size:15px; }
+  .win #text-size { grid-template-columns:auto auto; align-items:baseline; min-width:58px; justify-content:center; } .win #text-size-label { grid-column:1/-1; } .win #text-size .a-small { font-size:12px; } .win #text-size .a-big { font-size:17px; }
+}
+@media (max-width:350px) { .win .bar .ghost { padding:5px 3px; font-size:11.5px; } }
 @media (prefers-reduced-motion:reduce) { .win, .hand { transition:none; } }
 </style>
 </head>
@@ -1369,7 +1383,7 @@ body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-heig
   let own = false;   // true while the pretend pointer is clicking
   function stop() {   // anything half-played is tidied away
     if (own) return;
-    run++; letGo(); unmark(); hurry = false; hold(false); steer(false); $('over').hidden = true; input.value = ''; $('attachment').hidden = true; $('send').disabled = true;
+    run++; letGo(); unmark(); hurry = false; hold(false); steer(false); $('over').hidden = $('style-menu').hidden = true; input.value = ''; $('attachment').hidden = true; $('send').disabled = true;
     const half = chats.find(c => c.playing); if (half) { chats = chats.filter(c => c !== half); if (current === half) show(null); else list(); }
   }
   async function play(key, mine) {
@@ -1410,12 +1424,24 @@ body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-heig
     if (ex.rare) { helper.flash(ex.rare, 7); await wait(6400, mine); }
   }
   async function begin(job, going) {
-    stop(); const mine = run; stage.classList.add('going'); closeDialogs();
-    if (going && matchMedia('(max-width:900px)').matches) stage.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    stop(); const mine = run; document.body.classList.add('going'); closeDialogs();
+    if (going && matchMedia('(max-width:900px)').matches) scrollTo(0, 0);
     try { await job(mine); } catch (why) { if (why !== 'stopped') throw why; }
   }
   const example = key => begin(async mine => { say('An example chat.'); await play(key, mine); say('Pick another, or see the whole app.'); }, true);
   const press = id => mine => click($(id), mine);
+  // Presses a button at the top a few times so the change can be seen, and always puts things back
+  const tryOut = (id, times) => async mine => {
+    const was = [win.dataset.theme, root.dataset.text]; $('light').classList.add('clear');
+    try { for (let n = 0; n < times; n++) { await click($(id), mine); light(); await wait(600, mine); } }
+    finally { theme(was[0]); size(was[1]); letGo(); }
+  };
+  const TOP = [
+    { at: '.bar', title: 'The buttons along the top', text: 'Four handy buttons, always here. The first, Chats, opens your saved chats. Let’s try the other three.' },
+    { at: '#style-menu', before: press('style-button'), title: 'Quick, or more thoughtful', text: 'Quick answers suit everyday questions. “Think it through” takes longer, and is good for tricky letters and plans.', then: async () => { $('style-menu').hidden = true; letGo(); } },
+    { at: '#text-size', extra: true, title: 'Bigger or smaller words', text: 'Press this until the words are comfortable to read.', then: tryOut('text-size', 3) },
+    { at: '#theme', extra: true, title: 'Change the colours', text: 'Press this to try light, dark or orange.', then: tryOut('theme', 4) },
+  ];
   // The parts you see once the view pulls back
   const LOOK = [
     { at: () => win, before: async mine => { say('The whole app'); closeDialogs(); zoom(true); await wait(1300, mine); }, title: 'This is the whole app', text: 'You’ve seen the chat close up. Here’s everything around it.' },
@@ -1424,11 +1450,7 @@ body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-heig
     { at: '#new-chat', title: 'Starting something new', text: 'Press New chat whenever you change the subject. Your other chats stay safe.' },
     { at: '#memory .dialog', before: press('open-memory'), title: 'What she knows about you', text: 'Tell her something once and she can remember it, like family names or a date from a letter. It’s all listed here, and you can remove anything.', then: async mine => { unmark(); await click($('memory-close'), mine); } },
     { at: '#settings .dialog', before: press('open-settings'), title: 'Settings', text: 'This is where you make her your own. Here’s what you can change.' },
-    { at: () => $('settings').querySelectorAll('.choice-group')[0], extra: true, title: 'Colours', text: 'Choose the look you like best. Watch it change.', then: async mine => {
-      $('card').classList.remove('on'); $('light').classList.add('clear');
-      for (const t of ['light', 'dark', 'denada']) { await click($('settings').querySelector(`[name=theme][value=${t}]`), mine); await wait(1300, mine); } letGo(); } },
-    { at: () => $('settings').querySelectorAll('.choice-group')[1], title: 'Text size', text: 'Three sizes, so the words are always comfortable to read.' },
-    { at: () => $('settings').querySelectorAll('.choice-group')[2], title: 'Quick, or more thoughtful', text: 'Quick answers suit everyday questions. “Think it through” takes longer, and is good for tricky letters and plans.' },
+    { at: () => $('settings').querySelector('.choice-group'), title: 'The same choices are here', text: 'Colours, text size and how she answers can be changed here too, whichever you find easier.' },
     { at: '#extras-list', title: 'Extra abilities', text: 'Shopping lists, exact sums, currency, calendar events and letters saved as Word documents. Switch on the ones you’d use.' },
     { at: () => $('settings').querySelectorAll('.email-box')[0], title: 'Your email', text: 'Connect it if you like, and she can read messages with you and help you reply.' },
     { at: () => $('settings').querySelectorAll('.email-box')[1], title: 'Your calendar', text: 'She can check your Outlook calendar too, so you can ask what’s coming up.' },
@@ -1437,6 +1459,7 @@ body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-heig
   const TOUR = [
     { at: '#welcome-mascot', before: async () => { zoom(false); show(null); say('Say hello'); }, title: 'This is Denada', text: 'She lives on your computer. You type to her the way you’d text a friend, and she types back.' },
     { at: '#composer', title: 'This is where you type', text: 'Ask in your own words, then press the arrow. There are no special commands to learn.' },
+    ...TOP,
     { play: 'scam', say: 'A strange message has arrived. Let’s ask her about it.' },
     { at: '.verdict', title: 'She spots the warning signs', text: 'She says what looks wrong, and what’s safe to do next.' },
     { at: '#attach', title: 'The paperclip', text: 'Use this to give her a letter, a document or a photo. Let’s try it with a letter.' },
@@ -1463,7 +1486,7 @@ body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-heig
     say('That’s the end of the tour. Now pick an example and try one yourself.');
     await wait(2600, mine); $('over').hidden = false;
   }, true);
-  const look = () => begin(async mine => { const was = win.dataset.theme; await walk(LOOK, mine); theme(was); say('Have a look around. Click anything you’re curious about.'); });
+  const look = () => begin(async mine => { const was = win.dataset.theme; await walk([LOOK[0], ...TOP, ...LOOK.slice(1)], mine); theme(was); say('Have a look around. Click anything you’re curious about.'); });
   $('pause').onclick = () => hold(!paused);
   $('next').onclick = () => { hold(false); hurry = true; };
   $('end').onclick = () => { stop(); closeDialogs(); say('Tour ended. Pick an example, or have a look around.'); };
