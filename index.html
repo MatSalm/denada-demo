@@ -284,6 +284,7 @@ html[data-text="larger"] { font-size: 24px; }
 </style>
 <style>
 /* The page around the app. Sizes in px: the app's own text-size button changes rem. */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }   /* iPhones otherwise enlarge text by themselves, and it no longer fits */
 body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-height:1.55; font-size:17px; color-scheme:light;
   font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif; }
 .page { max-width:1320px; margin:0 auto; padding:28px clamp(12px,2.6vw,36px); display:grid; gap:20px clamp(20px,3vw,44px);
@@ -344,6 +345,9 @@ body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-heig
 }
 @media (max-width:560px) {   /* on a phone, the words sit under the icons instead of being hidden */
   .win .bar { padding-left:8px; padding-right:8px; gap:2px; } .win .bar .controls { gap:2px; }
+  /* Every button keeps its place: if room runs short, only the words "Quick answers" are shortened */
+  .win .bar { flex:none; } .win .bar .controls, .win #toggle-sidebar { flex:none; } .win .style-picker { flex:0 1 auto; min-width:0; }
+  .win .bar .picker { max-width:100%; } .win .bar #style-label { min-width:0; overflow:hidden; text-overflow:ellipsis; }
   .win .bar .ghost:not(.picker) { display:grid; justify-items:center; align-items:center; gap:0 2px; }
   .win .bar .ghost { padding:5px 7px; font-size:12.5px; line-height:1.35; white-space:nowrap; }
   .win .bar .ghost span { display:inline; } .win .bar .ghost svg { width:20px; height:20px; } .win #theme-icon { font-size:15px; }
@@ -1361,10 +1365,11 @@ body { margin:0; min-height:100dvh; background:#fff3e8; color:#141414; line-heig
     const L = Math.max(l, 3), T = Math.max(a, 3), R = Math.min(r, W - 3), B = Math.min(b, H - 3);
     Object.assign($('light').style, { left: L + 'px', top: T + 'px', width: R - L + 'px', height: B - T + 'px' });
     const card = $('card'), w = card.offsetWidth, h = card.offsetHeight, gap = 14, within = (v, size, all) => Math.max(10, Math.min(v, all - size - 10));
+    const roof = out ? 10 : Math.min(win.querySelector('.bar').offsetHeight + 8, Math.max(10, H - h - 10));
     let x, y;
     if (R + gap + w < W - 6) { x = R + gap; y = within((T + B - h) / 2, h, H); }
     else if (L - gap - w > 6) { x = L - gap - w; y = within((T + B - h) / 2, h, H); }
-    else { x = within((L + R - w) / 2, w, W); y = B + gap + h < H - 6 ? B + gap : T - gap - h > 6 ? T - gap - h : (T + B) / 2 > H / 2 ? 10 : H - h - 10; }
+    else { x = within((L + R - w) / 2, w, W); y = B + gap + h < H - 6 ? B + gap : T - gap - h >= roof ? T - gap - h : (T + B) / 2 > H / 2 ? roof : H - h - 10; }
     card.style.left = x + 'px'; card.style.top = y + 'px';
   }
   function reveal(t) {   // bring it into view inside its own list or window, never moving the page
