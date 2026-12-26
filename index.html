@@ -1500,8 +1500,8 @@ body:not(.free) .pick, .touring .pick { visibility:hidden; } body:not(.free) .zo
   ];
   // The parts you see once the view pulls back
   const LOOK = [
-    { at: () => win, scene: 'letter', before: async mine => { closeDialogs(); go('whole'); await settle(mine); }, title: 'This is the whole app', text: 'You’ve seen the chat close up. Here’s everything around it.' },
-    { at: '#chat-list', scene: 'letter', view: 'side', title: 'Your saved chats', text: 'Every chat is kept here, sorted by day. They’re still here after you close the app.', then: async mine => { unmark(); await click([...document.querySelectorAll('.chat-item .open')].at(-1), mine); letGo(); await wait(500, mine); } },
+    { at: () => win, scene: 'email', before: async mine => { closeDialogs(); go('whole'); await settle(mine); }, title: 'This is the whole app', text: 'You’ve seen the chat close up. Here’s everything around it.' },
+    { at: '#chat-list', scene: 'email', view: 'side', title: 'Your saved chats', text: 'Every chat is kept here, sorted by day. They’re still here after you close the app.', then: async mine => { unmark(); await click([...document.querySelectorAll('.chat-item .open')].at(-1), mine); letGo(); await wait(500, mine); } },
     { at: '.main-column', scene: 'old3', view: 'read', title: 'Pick up where you left off', text: 'This chat is from a few weeks ago. Open any old chat to read it again, or add to it.' },
     { at: '#new-chat', scene: 'old3', view: 'side', title: 'Starting something new', text: 'Press New chat whenever you change the subject. Your other chats stay safe.' },
     { at: '#memory .dialog', scene: 'old3', view: 'side', before: press('open-memory'), title: 'What she knows about you', text: 'Tell her something once and she can remember it, like family names or a date from a letter. It’s all listed here, and you can remove anything.', then: async mine => { unmark(); await click($('memory-close'), mine); } },
@@ -1522,9 +1522,9 @@ body:not(.free) .pick, .touring .pick { visibility:hidden; } body:not(.free) .zo
     { play: 'letter', say: 'Here’s a letter from the eye clinic.' },
     { at: '.memory-chip', scene: 'letter', title: 'She’ll remember the date', text: 'You asked her to, so she saved it. If you change your mind, press Undo.' },
     { at: '.answer-actions', scene: 'letter', title: 'Under every answer', text: 'Have it read aloud, copy it, print it or save it. “Simpler, please” gives you a shorter, plainer version.' },
-    ...LOOK,
-    { play: 'email', say: 'Last one. Let’s ask her to write an email.', before: async mine => { go('chat'); await settle(mine); } },
+    { play: 'email', say: 'Now let’s ask her to write an email.' },
     { at: '.note', scene: 'email', title: 'Good to know', text: 'Like any AI, she can make mistakes. Check anything important, like health or money, with someone you trust.' },
+    ...LOOK,
   ];
   const free = () => document.body.classList.add('free');
   function steer(on) { fill(0); $('steer').hidden = !on; $('zoom').hidden = $('replay').hidden = on; document.body.classList.toggle('touring', on); }
@@ -1553,7 +1553,7 @@ body:not(.free) .pick, .touring .pick { visibility:hidden; } body:not(.free) .zo
     hurry = rewind = false; letGo(); steer(false);
   }
   const tour = () => begin(async mine => {
-    theme('denada'); await walk(TOUR, mine); helper.flash('glow', 7);
+    theme('denada'); await walk(TOUR, mine); go('whole'); helper.flash('glow', 7);
     say('That’s the end of the tour. Now pick an example and try one yourself.');
     free(); await wait(2600, mine); $('over').hidden = false;
   });
@@ -1609,7 +1609,9 @@ body:not(.free) .pick, .touring .pick { visibility:hidden; } body:not(.free) .zo
   function settings() { for (const [name, value] of [['theme', colours], ['text_size', root.dataset.text], ['answer_style', $('style-menu').dataset.now]])
     document.querySelectorAll(`#settings input[name=${name}]`).forEach(r => { r.checked = r.value === value; }); }
   function closeDialogs() { document.querySelectorAll('.win .dialog-backdrop').forEach(d => { d.hidden = true; }); }
-  function dialog(id) { closeDialogs(); go(phone.matches ? 'chat' : 'whole'); $(id).hidden = false; }
+  let cameFrom = '';   // on a phone, a window opened from the side list goes back to the side list when it closes
+  function dialog(id) { if (phone.matches && view === 'side') cameFrom = 'side'; else if (!win.querySelector('.dialog-backdrop:not([hidden])')) cameFrom = ''; closeDialogs(); go(phone.matches ? 'chat' : 'whole'); $(id).hidden = false; }
+  function closeWindow() { closeDialogs(); if (cameFrom && phone.matches) go(cameFrom); cameFrom = ''; }
   function memory() {
     $('profile-name').value = 'Margaret'; $('profile-town').value = 'York'; $('fact-list').replaceChildren(...facts.map(f => {
       const li = el('li'), b = button('', 'Remove'); b.onclick = () => { facts = facts.filter(x => x !== f); memory(); }; li.append(el('span', '', f), b); return li; }));
@@ -1628,7 +1630,7 @@ body:not(.free) .pick, .touring .pick { visibility:hidden; } body:not(.free) .zo
   on('style-button', () => { $('style-menu').hidden = !$('style-menu').hidden; });
   document.querySelectorAll('.menu-item').forEach(m => { m.onclick = () => { style(m.dataset.style); $('style-menu').hidden = true; }; });
   on('open-settings', () => { stop(); settings(); dialog('settings'); }); on('open-memory', () => { stop(); memory(); }); on('settings-memory', memory); on('open-about', () => { stop(); dialog('about'); });
-  for (const id of ['settings-close', 'memory-close', 'about-close']) on(id, closeDialogs);
+  for (const id of ['settings-close', 'memory-close', 'about-close']) on(id, closeWindow);
   on('about-tour', tour);
   document.querySelectorAll('#settings input[type=radio]').forEach(r => { r.onchange = () => ({ theme, text_size: size, answer_style: style })[r.name](r.value); });
   $('add-fact').onsubmit = e => { e.preventDefault(); const f = $('new-fact').value.trim(); if (f) { facts.push(f); $('new-fact').value = ''; memory(); } };
@@ -1639,7 +1641,7 @@ body:not(.free) .pick, .touring .pick { visibility:hidden; } body:not(.free) .zo
   for (const [key, ex] of Object.entries(EXAMPLES)) if (ex.button) { const b = button('', ex.button); b.onclick = () => example(key); $('pick').append(b); }
   // Anything the demo doesn't do says so, instead of doing nothing.
   win.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.onclick && b.type !== 'submit') say(`“${(b.innerText || b.title).trim()}” works in the real app, but not in this demo.`); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') { closeDialogs(); $('style-menu').hidden = true; } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { closeWindow(); $('style-menu').hidden = true; } });
   document.addEventListener('click', e => { if (!touring() && !e.target.closest('.style-picker')) $('style-menu').hidden = true; });   // in the tour, a second press of Next must not shut it
   theme('denada'); fit(); size(phone.matches ? 'normal' : 'large'); style('quick'); list(); place(true);
   // The tour starts by itself, once the page is on screen.
