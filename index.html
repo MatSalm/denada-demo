@@ -46,7 +46,7 @@ html[data-text="larger"] { font-size: 24px; }
 .win[data-theme="light"] .new-chat { background: var(--accent); color: white; border-color: transparent; }
 .win[data-theme="light"] .new-chat:hover { background: #162b52; }
 .win[data-theme="light"] .chat-item.active { background: #fffaf4; box-shadow: var(--shadow); }
-.win[data-theme="light"] .welcome h1 { color: #203559; letter-spacing: -0.025em; }
+.win[data-theme="light"] .welcome h1 { color: #203559; }
 .win[data-theme="light"] .chip { position: relative; padding: .75rem .65rem .75rem 2.7rem; background: #fffdf7; box-shadow: 0 3px 0 #4931210d; }
 .win[data-theme="light"] .chip::before { content: ""; position: absolute; left: .8rem; top: .93rem; width: 1.3rem; height: 1.3rem; background: var(--accent); mask: var(--symbol) center / contain no-repeat; -webkit-mask: var(--symbol) center / contain no-repeat; }
 .win[data-theme="light"] .chip:nth-child(even)::before { background: #a54a1d; }
@@ -60,12 +60,8 @@ html[data-text="larger"] { font-size: 24px; }
 .win[data-theme="light"] .msg.user .text { background: #ffdfc7; }
 .win[data-theme="light"] #composer { background: #fffefa; border-color: #a49b9c; }
 .win[data-theme="light"] #composer:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px #283e6835; }
-@media (max-height: 900px) {
-.win[data-theme="light"] .welcome { gap: .55rem; padding-block: .6rem; }
-.win[data-theme="light"] .mascot-hero { width: clamp(88px, 14vh, 126px); }
-.win[data-theme="light"] .welcome h1 { margin: 0 0 .35rem; }
-.win[data-theme="light"] .chip { padding-block: .55rem; }
-}
+:where(.win) :root:not([data-theme="denada"]) .bar { padding-bottom: calc(0.6rem + 2px); }
+:where(.win) :root:not([data-theme="denada"]) #composer { padding-block: calc(0.55rem + 1px); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 .win { margin: 0;  display: flex; background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; }
@@ -110,8 +106,8 @@ html[data-text="larger"] { font-size: 24px; }
 :where(.win) .welcome h1 { font-size: 1.75rem; font-weight: 600; margin: 0.2rem 0 0.8rem; letter-spacing: -0.01em; }
 .win:not(.empty) .welcome { display: none; }
 :where(.win) .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 15rem)); gap: 0.6rem; }
-:where(.win) .chip { display: flex; flex-direction: column; align-items: flex-start; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 1rem; background: transparent; text-align: left; cursor: pointer; transition: background 0.15s; }
-:where(.win) .chip:hover { background: var(--soft); }
+:where(.win) .chip { display: flex; flex-direction: column; align-items: flex-start; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 1rem; background: transparent; text-align: left; cursor: pointer; }
+:where(.win) .chip:hover { background: var(--soft); transition: background 0.15s; }
 :where(.win) .chip strong { font-weight: 600; font-size: 0.95rem; }
 :where(.win) .chip span { color: var(--muted); font-size: 0.85rem; }
 :where(.win) .chat { max-width: 46rem; margin: 0 auto; padding: 1rem 1.2rem 2rem; display: flex; flex-direction: column; gap: 1.6rem; }
@@ -250,6 +246,14 @@ html[data-text="larger"] { font-size: 24px; }
 .win[data-theme="dark"] .denada-figure [stroke="#d9d2cc"] { stroke: #c4b5a8; }
 .win[data-theme="dark"] .denada-figure [stroke="#4d4855"] { stroke: #8f8c96; }
 .win[data-theme="dark"] .denada-figure [stroke="rgba(255,255,255,.35)"] { stroke: rgba(228, 219, 209, .16); }
+.win[data-theme="dark"] .denada-figure [fill="#2a2a2e"] { fill: #5d5d65; }
+.win[data-theme="dark"] .denada-figure [fill="#3a2a20"] { fill: #a88b78; }
+.win[data-theme="dark"] .denada-figure path[stroke="#3a2a20"] { stroke: #a88b78; }
+.win[data-theme="dark"] .denada-figure [stroke="#444"] { stroke: #a3a0a0; }
+.win[data-theme="dark"] .denada-figure [fill="#667"] { fill: #b9b6b2; }
+.denada-figure text { stroke: none; }
+.win[data-theme="dark"] .denada-figure [data-p^="stick"] rect { stroke: none; }
+.win[data-theme="dark"] .denada-figure text.dn-a { fill: var(--dn-acc-2); }
 .denada-figure { display: block; width: 100%; height: auto; overflow: visible; }
 .denada-figure .dn-a { fill: var(--dn-acc); }
 .denada-figure .dn-a2 { fill: var(--dn-acc-2); }
@@ -1620,7 +1624,7 @@ body:not(.free) .pick, .touring .pick { visibility:hidden; } body:not(.free) .zo
     else look();
   };
   on('toggle-sidebar', both); on('zoom', both);
-  on('theme', () => theme(next(THEMES, colours))); on('text-size', () => size(next(SIZES, root.dataset.text)));
+  on('theme', () => { const order = computerIsDark.matches ? ['auto', 'light', 'dark', 'denada'] : ['auto', 'dark', 'light', 'denada']; theme(order[(order.indexOf(colours) + 1) % 4]); }); on('text-size', () => size(next(SIZES, root.dataset.text)));
   on('style-button', () => { $('style-menu').hidden = !$('style-menu').hidden; });
   document.querySelectorAll('.menu-item').forEach(m => { m.onclick = () => { style(m.dataset.style); $('style-menu').hidden = true; }; });
   on('open-settings', () => { stop(); settings(); dialog('settings'); }); on('open-memory', () => { stop(); memory(); }); on('settings-memory', memory); on('open-about', () => { stop(); dialog('about'); });
@@ -1636,7 +1640,7 @@ body:not(.free) .pick, .touring .pick { visibility:hidden; } body:not(.free) .zo
   // Anything the demo doesn't do says so, instead of doing nothing.
   win.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.onclick && b.type !== 'submit') say(`“${(b.innerText || b.title).trim()}” works in the real app, but not in this demo.`); });
   addEventListener('keydown', e => { if (e.key === 'Escape') { closeDialogs(); $('style-menu').hidden = true; } });
-  document.addEventListener('click', e => { if (!e.target.closest('.style-picker')) $('style-menu').hidden = true; });
+  document.addEventListener('click', e => { if (!touring() && !e.target.closest('.style-picker')) $('style-menu').hidden = true; });   // in the tour, a second press of Next must not shut it
   theme('denada'); fit(); size(phone.matches ? 'normal' : 'large'); style('quick'); list(); place(true);
   // The tour starts by itself, once the page is on screen.
   const first = run, start = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', start); setTimeout(() => { if (run === first) tour(); }, 1500); } };
